@@ -1,0 +1,445 @@
+<UserControl x:Class="PoeAncientsPriceHelper.Market.MarketView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mk="clr-namespace:PoeAncientsPriceHelper.Market"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             FontFamily="{StaticResource Ds.Font}"
+             Foreground="{StaticResource Ds.Text}">
+
+    <UserControl.Resources>
+        <!-- Small mover row used in the overview lists. -->
+        <DataTemplate x:Key="MoverRow">
+            <Grid Margin="0,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="64"/>
+                </Grid.ColumnDefinitions>
+                <Image Source="{Binding Icon}" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" Margin="6,0" FontSize="12.5" Foreground="{StaticResource Ds.Text}"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <TextBlock Text="{Binding PriceText}" FontSize="12" Foreground="{StaticResource Ds.TextDim}"/>
+                    <Image Source="{Binding CurrencyIcon}" Width="14" Height="14" Margin="3,0,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="3" Text="{Binding ChangeText}" Foreground="{Binding ChangeBrush}"
+                           FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </DataTemplate>
+
+        <Style x:Key="MoverList" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ItemTemplate" Value="{StaticResource MoverRow}"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource Ds.Row}"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+
+        <Style x:Key="FieldBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24,8,24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource MkTitle}" Style="{StaticResource Ds.H1}"/>
+                    <Border Background="{StaticResource Ds.UpSoft}" CornerRadius="10" Padding="8,2" Margin="12,4,0,0"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource Ds.Up}" mk:Pulse.Enabled="True" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource MkLive}" Foreground="{StaticResource Ds.Up}" FontSize="11"
+                                       FontWeight="Bold" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <TextBlock Text="{DynamicResource MkSubtitle}" Foreground="{StaticResource Ds.TextDim}" FontSize="12.5" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0" Width="190">
+                    <TextBlock Text="{Binding CountdownText}" Foreground="{StaticResource Ds.TextDim}" FontSize="11.5"
+                               HorizontalAlignment="Right"/>
+                    <ProgressBar Value="{Binding CountdownProgress, Mode=OneWay}" Maximum="1" Height="3" Margin="0,6,0,0"
+                                 Foreground="{StaticResource Ds.Accent}"
+                                 IsIndeterminate="{Binding IsRefreshing}"/>
+                </StackPanel>
+                <Button Style="{StaticResource Ds.AccentButton}" Command="{Binding RefreshCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⟳" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource MkRefreshNow}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- KPI row -->
+        <UniformGrid Grid.Row="1" Rows="1" Margin="-6,0,-6,14">
+            <Border Style="{StaticResource Ds.Card}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource MkDivine}" Style="{StaticResource Ds.Eyebrow}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Image Source="{Binding DivineIcon}" Width="26" Height="26" VerticalAlignment="Center"/>
+                        <TextBlock Text="→" Foreground="{StaticResource Ds.TextFaint}" Margin="6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding DivineRateText}" Style="{StaticResource Ds.Kpi}" Foreground="{StaticResource Ds.Gold}"/>
+                        <Image Source="{Binding ExaltedIcon}" Width="22" Height="22" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Ds.Card}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource MkChaos}" Style="{StaticResource Ds.Eyebrow}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Image Source="{Binding DivineIcon}" Width="26" Height="26" VerticalAlignment="Center"/>
+                        <TextBlock Text="→" Foreground="{StaticResource Ds.TextFaint}" Margin="6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ChaosRateText}" Style="{StaticResource Ds.Kpi}"/>
+                        <Image Source="{Binding ChaosIconPublic}" Width="22" Height="22" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Ds.Card}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource MkItems}" Style="{StaticResource Ds.Eyebrow}"/>
+                    <TextBlock Text="{Binding ItemCountText}" Style="{StaticResource Ds.Kpi}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Ds.Card}" Margin="6,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource MkUpdated}" Style="{StaticResource Ds.Eyebrow}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="{Binding LastUpdateText}" Style="{StaticResource Ds.Kpi}" FontFamily="{StaticResource Ds.Mono}" FontSize="20"/>
+                        <Border Background="{StaticResource Ds.AccentSoft}" CornerRadius="8" Padding="7,1" Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding MovedCount, Converter={StaticResource VisibleWhen}}">
+                            <TextBlock Foreground="{StaticResource Ds.Accent}" FontSize="11" FontWeight="SemiBold">
+                                <Run Text="Δ"/><Run Text="{Binding MovedCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Toolbar -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,10" LastChildFill="True">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ComboBox Style="{StaticResource FieldBox}" ItemsSource="{Binding Currencies}" SelectedItem="{Binding SelectedCurrency}"
+                          ToolTip="{DynamicResource MkCurrency}"/>
+                <ComboBox Style="{StaticResource FieldBox}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}"
+                          ToolTip="{DynamicResource MkSort}" MinWidth="170"/>
+                <ComboBox Style="{StaticResource FieldBox}" ItemsSource="{Binding Intervals}" SelectedItem="{Binding SelectedInterval}"
+                          ToolTip="{DynamicResource MkInterval}" MinWidth="120"/>
+            </StackPanel>
+            <Grid>
+                <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=120}"
+                         FontSize="13" Padding="34,8,10,8" VerticalContentAlignment="Center"/>
+                <TextBlock Text="⌕" FontSize="17" Foreground="{StaticResource Ds.TextDim}" IsHitTestVisible="False"
+                           Margin="12,0,0,2" VerticalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource MkSearch}" Foreground="{StaticResource Ds.TextFaint}" IsHitTestVisible="False"
+                           Margin="36,0,0,0" VerticalAlignment="Center" FontSize="13"
+                           Visibility="{Binding Search, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}"/>
+            </Grid>
+        </DockPanel>
+
+        <!-- Category chips -->
+        <DockPanel Grid.Row="3" Margin="0,0,0,8">
+            <CheckBox DockPanel.Dock="Right" IsChecked="{Binding HideNoData}" Content="{DynamicResource MkHideNoData}"
+                      FontSize="12" VerticalAlignment="Top" Margin="12,2,0,0"/>
+            <ListBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                     ItemContainerStyle="{StaticResource Ds.Chip}" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate><TextBlock Text="{Binding Label}"/></DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Table + detail -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Ds.Card}" Padding="8,6,4,6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <!-- header -->
+                    <Grid Margin="8,4,18,6" TextBlock.Foreground="{StaticResource Ds.TextFaint}" TextBlock.FontSize="11" TextBlock.FontWeight="SemiBold">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="80"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="2" Text="{DynamicResource MkColItem}"/>
+                        <TextBlock Grid.Column="3" Text="{DynamicResource MkColPrice}" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                        <TextBlock Grid.Column="4" Text="{DynamicResource MkColChange}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="5" Text="{DynamicResource MkColTrend}" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="6" Text="{DynamicResource MkColVolume}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <ListBox Grid.Row="1" x:Name="Table" ItemsSource="{Binding View}" SelectedItem="{Binding Selected}"
+                             ItemContainerStyle="{StaticResource Ds.Row}" Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Standard"
+                             VirtualizingPanel.ScrollUnit="Pixel">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type mk:MarketItemVm}">
+                                <Grid Height="46">
+                                    <!-- live tick flash -->
+                                    <Border CornerRadius="8" Background="{Binding TickBrush}" Opacity="0"
+                                            mk:Flash.Generation="{Binding FlashGeneration}" IsHitTestVisible="False"/>
+                                    <Grid Margin="8,0,10,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="40"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="72"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="80"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ToggleButton Style="{StaticResource Ds.Star}" IsChecked="{Binding IsWatched, Mode=OneWay}"
+                                                      Command="{Binding DataContext.ToggleWatchCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                      CommandParameter="{Binding}" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="1" Width="34" Height="34" CornerRadius="8" Background="{StaticResource Ds.Surface}">
+                                            <Image Source="{Binding Icon}" Width="28" Height="28" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="10,0,8,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding DisplayName}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text=" 🔔" FontSize="11" Foreground="{StaticResource Ds.Gold}" VerticalAlignment="Center"
+                                                           Visibility="{Binding HasAlert, Converter={StaticResource VisibleWhen}}"/>
+                                            </StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{StaticResource Ds.TextFaint}" TextTrimming="CharacterEllipsis">
+                                                <Run Text="{Binding Category, Mode=OneWay}"/><Run Text="{Binding SubName, Mode=OneWay, StringFormat=' · {0}', TargetNullValue=''}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding PriceText}" FontFamily="{StaticResource Ds.FontDisplay}" FontSize="15"
+                                                           FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{Binding TickText}" FontSize="10" Foreground="{Binding TickBrush}" HorizontalAlignment="Right"
+                                                           Visibility="{Binding TickText, Converter={StaticResource VisibleWhen}}"/>
+                                            </StackPanel>
+                                            <Image Source="{Binding CurrencyIcon}" Width="20" Height="20" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="4" Text="{Binding ChangeText}" Foreground="{Binding ChangeBrush}" FontWeight="SemiBold"
+                                                   FontSize="12.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <mk:Sparkline Grid.Column="5" Values="{Binding Spark}" Width="92" Height="28" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="6" Text="{Binding VolumeText}" Foreground="{StaticResource Ds.TextDim}"
+                                                   FontSize="12.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- Right panel: movers overview, or the selected item's detail -->
+            <Border Grid.Column="2" Style="{StaticResource Ds.Card}" Padding="0">
+                <Grid>
+                    <ScrollViewer Style="{StaticResource Ds.Scroll}"
+                                  Visibility="{Binding HasSelection, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}">
+                        <StackPanel Margin="18,16">
+                            <TextBlock Text="{DynamicResource MkMovers}" Style="{StaticResource Ds.Eyebrow}" Margin="0,0,0,12"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <Border Background="{StaticResource Ds.UpSoft}" CornerRadius="6" Padding="6,1">
+                                    <TextBlock Text="▲" Foreground="{StaticResource Ds.Up}" FontSize="10"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource MkGainers}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <ListBox Style="{StaticResource MoverList}" ItemsSource="{Binding Gainers}" SelectedItem="{Binding Selected}"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,4">
+                                <Border Background="{StaticResource Ds.DownSoft}" CornerRadius="6" Padding="6,1">
+                                    <TextBlock Text="▼" Foreground="{StaticResource Ds.Down}" FontSize="10"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource MkLosers}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <ListBox Style="{StaticResource MoverList}" ItemsSource="{Binding Losers}" SelectedItem="{Binding Selected}"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,4">
+                                <Border Background="{StaticResource Ds.AccentSoft}" CornerRadius="6" Padding="6,1">
+                                    <TextBlock Text="⇅" Foreground="{StaticResource Ds.Accent}" FontSize="10"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource MkMostTraded}" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <ListBox Style="{StaticResource MoverList}" ItemsSource="{Binding MostTraded}" SelectedItem="{Binding Selected}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer Style="{StaticResource Ds.Scroll}"
+                                  Visibility="{Binding HasSelection, Converter={StaticResource VisibleWhen}}">
+                        <StackPanel Margin="18,12,18,18" DataContext="{Binding}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Left" Style="{StaticResource Ds.GhostButton}" Content="{DynamicResource MkBack}"
+                                        Command="{Binding ClearSelectionCommand}" Margin="-8,0,0,0"/>
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Ds.Star}" HorizontalAlignment="Right"
+                                              IsChecked="{Binding Selected.IsWatched, Mode=OneWay}"
+                                              Command="{Binding ToggleWatchCommand}" CommandParameter="{Binding Selected}"
+                                              ToolTip="{DynamicResource MkWatch}"/>
+                                <Border/>
+                            </DockPanel>
+
+                            <!-- identity -->
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="60" Height="60" CornerRadius="14" Background="{StaticResource Ds.SurfaceHi}"
+                                        BorderBrush="{StaticResource Ds.StrokeSoft}" BorderThickness="1">
+                                    <Image Source="{Binding Selected.Icon}" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Selected.DisplayName}" FontFamily="{StaticResource Ds.FontDisplay}"
+                                               FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Foreground="{StaticResource Ds.TextDim}" FontSize="12" TextWrapping="Wrap">
+                                        <Run Text="{Binding Selected.Category, Mode=OneWay}"/><Run Text="{Binding Selected.SubName, Mode=OneWay, StringFormat=' · {0}', TargetNullValue=''}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- price -->
+                            <Border Background="{StaticResource Ds.Surface}" CornerRadius="12" Padding="14,12" Margin="0,14,0,0">
+                                <Grid>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding DetailPrice}" FontFamily="{StaticResource Ds.FontDisplay}" FontSize="32"
+                                                       FontWeight="SemiBold"/>
+                                            <Image Source="{Binding DetailCurrencyIcon}" Width="30" Height="30" Margin="8,4,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock Foreground="{StaticResource Ds.TextDim}" FontSize="12">
+                                            <Run Text="{Binding DetailAlt1, Mode=OneWay}"/><Run Text="   "/><Run Text="{Binding DetailAlt2, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+                                        <Border CornerRadius="8" Padding="8,3" HorizontalAlignment="Right" Background="{StaticResource Ds.SurfaceHi}">
+                                            <TextBlock Text="{Binding Selected.ChangeText}" Foreground="{Binding Selected.ChangeBrush}"
+                                                       FontWeight="SemiBold" FontSize="13"/>
+                                        </Border>
+                                        <TextBlock Text="{DynamicResource MkColChange}" Foreground="{StaticResource Ds.TextFaint}" FontSize="10.5"
+                                                   HorizontalAlignment="Right" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- chart -->
+                            <DockPanel Margin="0,16,0,6">
+                                <TextBlock Text="{DynamicResource MkHistory}" Style="{StaticResource Ds.Eyebrow}"/>
+                                <ProgressBar IsIndeterminate="True" Width="60" Height="3" HorizontalAlignment="Right"
+                                             Visibility="{Binding HistoryLoading, Converter={StaticResource VisibleWhen}}"/>
+                            </DockPanel>
+                            <Grid Height="210">
+                                <lvc:CartesianChart Series="{Binding HistorySeries}" XAxes="{Binding HistoryX}" YAxes="{Binding HistoryY}"
+                                                    TooltipPosition="Top" LegendPosition="Hidden" ZoomMode="X" Background="Transparent"/>
+                                <TextBlock Text="{Binding HistoryNote}" Foreground="{StaticResource Ds.TextDim}" TextWrapping="Wrap"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="20,0"/>
+                            </Grid>
+                            <UniformGrid Rows="1" Margin="0,8,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource MkHigh}" Foreground="{StaticResource Ds.TextFaint}" FontSize="11"/>
+                                    <TextBlock Text="{Binding HistoryHigh}" Foreground="{StaticResource Ds.Up}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource MkLow}" Foreground="{StaticResource Ds.TextFaint}" FontSize="11"/>
+                                    <TextBlock Text="{Binding HistoryLow}" Foreground="{StaticResource Ds.Down}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource MkAvgVol}" Foreground="{StaticResource Ds.TextFaint}" FontSize="11"/>
+                                    <TextBlock Text="{Binding HistoryAvgVol}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </UniformGrid>
+
+                            <!-- alerts -->
+                            <TextBlock Text="{DynamicResource MkAlerts}" Style="{StaticResource Ds.Eyebrow}" Margin="0,18,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Foreground="{StaticResource Ds.TextDim}" FontSize="11.5" Margin="0,0,0,4">
+                                        <Run Text="{DynamicResource MkAlertAbove}"/><Run Text=" ("/><Run Text="{Binding AlertUnit, Mode=OneWay}"/><Run Text=")"/>
+                                    </TextBlock>
+                                    <TextBox Text="{Binding AlertAbove, UpdateSourceTrigger=PropertyChanged}" FontSize="13"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Foreground="{StaticResource Ds.TextDim}" FontSize="11.5" Margin="0,0,0,4">
+                                        <Run Text="{DynamicResource MkAlertBelow}"/><Run Text=" ("/><Run Text="{Binding AlertUnit, Mode=OneWay}"/><Run Text=")"/>
+                                    </TextBlock>
+                                    <TextBox Text="{Binding AlertBelow, UpdateSourceTrigger=PropertyChanged}" FontSize="13"/>
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Style="{StaticResource Ds.AccentButton}" Content="{DynamicResource MkSaveAlert}" Command="{Binding SaveAlertCommand}"/>
+                                <Button Style="{StaticResource Ds.Button}" Content="{DynamicResource MkClear}" Command="{Binding ClearAlertCommand}" Margin="8,0,0,0"/>
+                                <Button Style="{StaticResource Ds.GhostButton}" Content="{DynamicResource MkOpenNinja}" Command="{Binding OpenOnNinjaCommand}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status bar -->
+        <DockPanel Grid.Row="5" Margin="2,10,2,0">
+            <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource Ds.TextFaint}" FontSize="11.5">
+                <Run Text="{Binding VisibleCount, Mode=OneWay}"/><Run Text=" / "/><Run Text="{Binding ItemCountText, Mode=OneWay}"/>
+            </TextBlock>
+            <TextBlock Text="{Binding StatusText}" FontSize="11.5" TextTrimming="CharacterEllipsis">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{StaticResource Ds.TextDim}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasError}" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource Ds.Gold}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </DockPanel>
+
+        <!-- In-app alert toast -->
+        <Border x:Name="Toast" Grid.Row="0" Grid.RowSpan="6" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="0,0,0,36" Padding="16,12" CornerRadius="12" Background="#F01A1F2C"
+                BorderBrush="{StaticResource Ds.Gold}" BorderThickness="1" Visibility="Collapsed" MaxWidth="380">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.5"/>
+            </Border.Effect>
+            <StackPanel>
+                <TextBlock x:Name="ToastTitle" Foreground="{StaticResource Ds.Gold}" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ToastBody" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

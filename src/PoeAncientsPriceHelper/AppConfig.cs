@@ -79,6 +79,12 @@ internal sealed class AppConfig
     // live by the scan loop. Missing in older configs: the default false (prices only, as before).
     public bool ShowItemNames { get; set; } = false;
 
+    // Market tab: display currency ("Auto", "Divine", "Exalted", "Chaos") and live refresh cadence.
+    public string MarketCurrency { get; set; } = "Auto";
+    public int MarketRefreshMinutes { get; set; } = 2;
+    // Show Windows tray notifications for watchlist price alerts.
+    public bool MarketAlertsEnabled { get; set; } = true;
+
     // Keep a stable string in config.json. An unknown value must not reset the user's calibration.
     [JsonIgnore]
     public PriceCurrency DisplayCurrency { get; set; } = PriceCurrency.Auto;
@@ -119,6 +125,8 @@ internal sealed class AppConfig
     // Calibrate-the-ritual-region hotkey, its own SharpHook binding (default F6). Same storage form as
     // the other three hotkeys; missing in older configs → F6.
     public string RitualCalibrateHotkey { get; set; } = "VcF6";
+    // Icon scan (price every recognised slot in a Ritual / inventory / stash grid). Default F7.
+    public string IconScanHotkey { get; set; } = "VcF7";
     // The user-drawn ritual counter region, absolute physical screen px (mirrors RegionRect).
     public int RitualRegionX { get; set; }
     public int RitualRegionY { get; set; }

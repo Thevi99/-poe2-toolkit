@@ -1,246 +1,369 @@
-<Window x:Class="PoeAncientsPriceHelper.SettingsWindow"
+<ui:FluentWindow x:Class="PoeAncientsPriceHelper.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="{DynamicResource Settings}" Height="800" Width="470"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{DynamicResource Settings}" Height="720" Width="980" MinWidth="780" MinHeight="520"
         MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         Icon="app.ico"
-        ResizeMode="NoResize"
         ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="None"
+        WindowCornerPreference="Round"
         WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource Ds.Font}"
         Background="{DynamicResource ApplicationBackgroundBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+        Foreground="{StaticResource Ds.Text}">
 
     <Window.Resources>
-        <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#999"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Margin" Value="0,6,0,2"/>
+        <!-- One settings row = title + help on the left, the control docked on the right. -->
+        <Style x:Key="S.Title" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Ds.Text}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
-
-        <!-- Same flat button used on the main window: a TemplateBinding template so local
-             Background/Foreground/BorderBrush always apply (WPF UI's implicit style ignores them). -->
-        <Style x:Key="FlatButton" TargetType="Button">
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="4"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              TextBlock.FontSize="{TemplateBinding FontSize}"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Opacity" Value="0.35"/>
-                </Trigger>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Opacity" Value="0.82"/>
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Opacity" Value="0.68"/>
-                </Trigger>
-            </Style.Triggers>
+        <Style x:Key="S.Desc" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource Ds.TextDim}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+        <Style x:Key="S.Row" TargetType="DockPanel">
+            <Setter Property="LastChildFill" Value="True"/>
+            <Setter Property="Margin" Value="0,12"/>
+        </Style>
+        <Style x:Key="S.Sep" TargetType="Border">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Background" Value="{StaticResource Ds.StrokeSoft}"/>
+        </Style>
+        <Style x:Key="S.Section" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Ds.FontDisplay}"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="2,26,0,10"/>
+        </Style>
+        <Style x:Key="S.Combo" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="210"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="S.Btn" TargetType="Button" BasedOn="{StaticResource Ds.Button}">
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="FontSize" Value="12.5"/>
+        </Style>
+        <Style x:Key="S.Status" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource Ds.Accent}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
         </Style>
     </Window.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <Grid Margin="20,16">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="220"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                   Text="{DynamicResource Settings}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+        <Border Grid.RowSpan="2" Background="{StaticResource Ds.Sidebar}"
+                BorderBrush="{StaticResource Ds.StrokeSoft}" BorderThickness="0,0,1,0"/>
+        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Title="" Height="40" Padding="0"/>
 
-        <TextBlock Grid.Row="1" Text="{DynamicResource UiLanguage}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="UiLanguageBox" MinWidth="160" Margin="0,4"
-                  HorizontalAlignment="Left" SelectedValuePath="Tag" SelectionChanged="UiLanguageBox_SelectionChanged">
-            <ComboBoxItem Content="English" Tag="en"/>
-            <ComboBoxItem Content="ไทย" Tag="th"/>
-        </ComboBox>
+        <!-- Sidebar: jump to a section -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="12,0,12,16">
+            <TextBlock Text="{DynamicResource Settings}" Style="{StaticResource Ds.H1}" Margin="8,0,0,4"/>
+            <TextBlock Text="{DynamicResource SetSubtitle}" Style="{StaticResource Ds.Eyebrow}" Margin="9,0,0,18" TextWrapping="Wrap"/>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource DebugKey}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,4">
-            <TextBlock x:Name="DebugHotkeyLabel" Text="F3" VerticalAlignment="Center"
-                       FontFamily="Consolas" FontSize="12" MinWidth="46"/>
-            <Button x:Name="RebindDebugButton" Content="{DynamicResource Rebind}" Style="{StaticResource FlatButton}"
-                    Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" Padding="10,2" Click="RebindDebugButton_Click"/>
+            <RadioButton Style="{StaticResource Ds.NavItem}" x:Name="NavGeneral" GroupName="SetNav" Tag="SecGeneral" IsChecked="True" Checked="SettingsNav_Checked">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="⚙" FontSize="15" Width="26" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource SetNavGeneral}" FontWeight="SemiBold" FontSize="13.5"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource Ds.NavItem}" x:Name="NavHotkeys" GroupName="SetNav" Tag="SecHotkeys" Checked="SettingsNav_Checked">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="⌨" FontSize="15" Width="26" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource SetNavHotkeys}" FontWeight="SemiBold" FontSize="13.5"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource Ds.NavItem}" x:Name="NavPricing" GroupName="SetNav" Tag="SecPricing" Checked="SettingsNav_Checked">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="💰" FontSize="15" Width="26" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource SetNavPricing}" FontWeight="SemiBold" FontSize="13.5"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource Ds.NavItem}" x:Name="NavRumours" GroupName="SetNav" Tag="SecRumours" Checked="SettingsNav_Checked">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="⛵" FontSize="15" Width="26" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource SetNavRumours}" FontWeight="SemiBold" FontSize="13.5"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource Ds.NavItem}" x:Name="NavRitual" GroupName="SetNav" Tag="SecRitual" Checked="SettingsNav_Checked">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🔔" FontSize="15" Width="26" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource SetNavRitual}" FontWeight="SemiBold" FontSize="13.5"/>
+                </StackPanel>
+            </RadioButton>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource CalibrateKey}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,4">
-            <TextBlock x:Name="CalibrateHotkeyLabel" Text="F4" VerticalAlignment="Center"
-                       FontFamily="Consolas" FontSize="12" MinWidth="46"/>
-            <Button x:Name="RebindCalibrateButton" Content="{DynamicResource Rebind}" Style="{StaticResource FlatButton}"
-                    Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" Padding="10,2" Click="RebindCalibrateButton_Click"/>
-        </StackPanel>
+        <ScrollViewer Grid.Row="1" Grid.Column="1" x:Name="SettingsScroll" Style="{StaticResource Ds.Scroll}" ScrollChanged="SettingsScroll_ScrollChanged">
+            <StackPanel x:Name="SettingsPanel" Margin="28,0,28,28" MaxWidth="780" HorizontalAlignment="Stretch">
 
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource RitualKey}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,4">
-            <TextBlock x:Name="RitualHotkeyLabel" Text="F6" VerticalAlignment="Center"
-                       FontFamily="Consolas" FontSize="12" MinWidth="46"/>
-            <Button x:Name="RebindRitualButton" Content="{DynamicResource Rebind}" Style="{StaticResource FlatButton}"
-                    Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" Padding="10,2" Click="RebindRitualButton_Click"/>
-        </StackPanel>
+                <!-- ================= General ================= -->
+                <TextBlock x:Name="SecGeneral" Text="{DynamicResource SetNavGeneral}" Style="{StaticResource S.Section}" Margin="2,0,0,10"/>
+                <Border Style="{StaticResource Ds.Card}" Padding="18,4">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="UiLanguageBox" Style="{StaticResource S.Combo}"
+                                      SelectedValuePath="Tag" SelectionChanged="UiLanguageBox_SelectionChanged">
+                                <ComboBoxItem Content="English" Tag="en"/>
+                                <ComboBoxItem Content="ไทย" Tag="th"/>
+                            </ComboBox>
+                            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource UiLanguage}" Style="{StaticResource S.Title}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="ThemeBox" Style="{StaticResource S.Combo}"
+                                      SelectionChanged="ThemeBox_SelectionChanged"/>
+                            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource ThemeLabel}" Style="{StaticResource S.Title}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="LanguageBox" Style="{StaticResource S.Combo}"
+                                      SelectionChanged="LanguageBox_SelectionChanged"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource GameLanguage}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource GameLanguageHelp}" Style="{StaticResource S.Desc}"/>
+                                <TextBlock x:Name="ThaiGameWarningLabel" Text="{DynamicResource ThaiGameWarning}"
+                                           Style="{StaticResource S.Desc}" Foreground="{StaticResource Ds.Gold}" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="CaptureBox" Style="{StaticResource S.Combo}"
+                                      SelectionChanged="CaptureBox_SelectionChanged"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource CaptureMode}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource NextStart}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="AutoStartBox" VerticalAlignment="Center"
+                                             Checked="AutoStartBox_Changed" Unchecked="AutoStartBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource AutoStart}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource AutoStartHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="PauseWhenUnfocusedBox" VerticalAlignment="Center"
+                                             Checked="PauseWhenUnfocusedBox_Changed" Unchecked="PauseWhenUnfocusedBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource FocusGate}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource FocusGateHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
 
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="{DynamicResource ThemeLabel}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <ComboBox Grid.Row="5" Grid.Column="1" x:Name="ThemeBox" Margin="0,4" MinWidth="120"
-                  HorizontalAlignment="Left" SelectionChanged="ThemeBox_SelectionChanged"/>
+                <!-- ================= Hotkeys ================= -->
+                <TextBlock x:Name="SecHotkeys" Text="{DynamicResource SetNavHotkeys}" Style="{StaticResource S.Section}"/>
+                <Border Style="{StaticResource Ds.Card}" Padding="18,4">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock x:Name="CalibrateHotkeyLabel" Text="F4" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Button x:Name="RebindCalibrateButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindCalibrateButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource CalibrateKey}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource CalibrateKeyDesc}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock x:Name="IconScanHotkeyLabel" Text="F7" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Button x:Name="RebindIconScanButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindIconScanButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource IconScanKey}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource IconScanHint}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock x:Name="RitualHotkeyLabel" Text="F6" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Button x:Name="RebindRitualButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindRitualButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource RitualKey}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource RitualKeyDesc}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock x:Name="DebugHotkeyLabel" Text="F3" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Button x:Name="RebindDebugButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindDebugButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource DebugKey}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource DebugKeyDesc}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
 
-        <TextBlock Grid.Row="6" Grid.Column="0" Text="{DynamicResource CaptureMode}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Vertical" Margin="0,4">
-            <ComboBox x:Name="CaptureBox" MinWidth="160" HorizontalAlignment="Left"
-                      SelectionChanged="CaptureBox_SelectionChanged"/>
-            <TextBlock Text="{DynamicResource NextStart}" Foreground="#999" FontSize="12" Margin="0,2,0,0"/>
-        </StackPanel>
+                <!-- ================= Pricing ================= -->
+                <TextBlock x:Name="SecPricing" Text="{DynamicResource SetNavPricing}" Style="{StaticResource S.Section}"/>
+                <Border Style="{StaticResource Ds.Card}" Padding="18,4">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="CurrencyBox" Style="{StaticResource S.Combo}"
+                                      SelectedValuePath="Tag" SelectionChanged="CurrencyBox_SelectionChanged">
+                                <ComboBoxItem Tag="Auto" Content="{DynamicResource PriceCurrencyAuto}"/>
+                                <ComboBoxItem Tag="Exalted" Content="Exalted Orb"/>
+                                <ComboBoxItem Tag="Chaos" Content="Chaos Orb"/>
+                                <ComboBoxItem Tag="Divine" Content="Divine Orb"/>
+                            </ComboBox>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource PriceCurrencyLabel}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource PriceCurrencyHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="ShowItemNamesBox" VerticalAlignment="Center"
+                                             Checked="ShowItemNamesBox_Changed" Unchecked="ShowItemNamesBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource ShowItemNames}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource ShowItemNamesHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="ScrollTrackingBox" VerticalAlignment="Center"
+                                             Checked="ScrollTrackingBox_Changed" Unchecked="ScrollTrackingBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource ScrollTracking}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource ScrollTrackingHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
 
-        <TextBlock Grid.Row="7" Grid.Column="0" Text="{DynamicResource GameLanguage}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Vertical" Margin="0,4">
-            <ComboBox x:Name="LanguageBox" MinWidth="160" HorizontalAlignment="Left"
-                      SelectionChanged="LanguageBox_SelectionChanged"/>
-            <TextBlock Text="{DynamicResource GameLanguageHelp}"
-                       Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
-            <TextBlock x:Name="ThaiGameWarningLabel" Text="{DynamicResource ThaiGameWarning}"
-                       Foreground="#E0B060" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
-        </StackPanel>
+                <!-- ================= Expedition rumours ================= -->
+                <TextBlock x:Name="SecRumours" Text="{DynamicResource SetNavRumours}" Style="{StaticResource S.Section}"/>
+                <Border Style="{StaticResource Ds.Card}" Padding="18,4">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="RumourEnabledBox" VerticalAlignment="Center"
+                                             Checked="RumourEnabledBox_Changed" Unchecked="RumourEnabledBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Rumours}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource RumoursHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ComboBox DockPanel.Dock="Right" x:Name="RumourIntervalBox" Style="{StaticResource S.Combo}"
+                                      SelectionChanged="RumourIntervalBox_SelectionChanged"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource RumourRate}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource RumourRateHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="RumourSourceButton" Content="{DynamicResource RumourSource}" Style="{StaticResource S.Btn}"
+                                        Margin="0,0,8,0" Click="RumourSourceButton_Click"/>
+                                <Button x:Name="RefreshRumoursButton" Content="{DynamicResource RumourRefresh}" Style="{StaticResource Ds.AccentButton}"
+                                        Padding="14,7" FontSize="12.5" Click="RefreshRumoursButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource SetRumourData}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource SetRumourDataDesc}" Style="{StaticResource S.Desc}"/>
+                                <TextBlock x:Name="RumourRefreshStatus" Text="" Style="{StaticResource S.Status}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="RumourAutoWorldBox" VerticalAlignment="Center"
+                                             Checked="RumourAutoWorldBox_Changed" Unchecked="RumourAutoWorldBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource DetectAtlas}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource DetectAtlasHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <Button DockPanel.Dock="Right" x:Name="SetWorldRegionButton" Content="{DynamicResource SetWorld}"
+                                    Style="{StaticResource S.Btn}" VerticalAlignment="Center" Click="SetWorldRegionButton_Click"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource SetWorldTitle}" Style="{StaticResource S.Title}"/>
+                                <TextBlock x:Name="WorldRegionLabel" Text="" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
 
-        <CheckBox Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" x:Name="AutoStartBox"
-                  Margin="0,12,0,0" Foreground="#CCC" FontSize="12"
-                  Content="{DynamicResource AutoStart}"
-                  Checked="AutoStartBox_Changed" Unchecked="AutoStartBox_Changed"/>
-        <TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Top"
-                   Text="{DynamicResource AutoStartHelp}"
-                   Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
-
-        <StackPanel Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Vertical" Margin="0,14,0,0">
-            <CheckBox x:Name="PauseWhenUnfocusedBox" Foreground="#CCC" FontSize="12"
-                      Content="{DynamicResource FocusGate}"
-                      Checked="PauseWhenUnfocusedBox_Changed" Unchecked="PauseWhenUnfocusedBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource FocusGateHelp}"/>
-            <DockPanel Margin="0,12,0,0">
-                <TextBlock Text="{DynamicResource PriceCurrencyLabel}" Width="150"
-                           Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-                <ComboBox x:Name="CurrencyBox" SelectedValuePath="Tag" MinWidth="180"
-                          HorizontalAlignment="Left" SelectionChanged="CurrencyBox_SelectionChanged">
-                    <ComboBoxItem Tag="Auto" Content="{DynamicResource PriceCurrencyAuto}"/>
-                    <ComboBoxItem Tag="Exalted" Content="Exalted Orb"/>
-                    <ComboBoxItem Tag="Chaos" Content="Chaos Orb"/>
-                    <ComboBoxItem Tag="Divine" Content="Divine Orb"/>
-                </ComboBox>
-            </DockPanel>
-            <TextBlock Text="{DynamicResource PriceCurrencyHelp}" TextWrapping="Wrap"
-                       Foreground="#999" FontSize="12" Margin="0,4,0,0"/>
-            <CheckBox x:Name="ShowItemNamesBox" Foreground="#CCC" FontSize="12" Margin="0,10,0,0"
-                      Content="{DynamicResource ShowItemNames}"
-                      Checked="ShowItemNamesBox_Changed" Unchecked="ShowItemNamesBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource ShowItemNamesHelp}"/>
-            <CheckBox x:Name="ScrollTrackingBox" Foreground="#CCC" FontSize="12" Margin="0,10,0,0"
-                      Content="{DynamicResource ScrollTracking}"
-                      Checked="ScrollTrackingBox_Changed" Unchecked="ScrollTrackingBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource ScrollTrackingHelp}"/>
-        </StackPanel>
-
-        <StackPanel Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Vertical" Margin="0,14,0,0">
-            <CheckBox x:Name="RumourEnabledBox" Foreground="#CCC" FontSize="12"
-                      Content="{DynamicResource Rumours}"
-                      Checked="RumourEnabledBox_Changed" Unchecked="RumourEnabledBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource RumoursHelp}"/>
-        </StackPanel>
-
-        <TextBlock Grid.Row="12" Grid.Column="0" Text="{DynamicResource RumourRate}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="12" Grid.Column="1" Orientation="Vertical" Margin="0,4">
-            <ComboBox x:Name="RumourIntervalBox" MinWidth="160" HorizontalAlignment="Left"
-                      SelectionChanged="RumourIntervalBox_SelectionChanged"/>
-            <TextBlock Text="{DynamicResource RumourRateHelp}" Foreground="#999" FontSize="12" Margin="0,2,0,0"/>
-        </StackPanel>
-
-        <StackPanel Grid.Row="13" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Vertical" Margin="0,12,0,0">
-            <Button x:Name="RefreshRumoursButton" Content="{DynamicResource RumourRefresh}"
-                    Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" HorizontalAlignment="Left" Padding="10,4" Click="RefreshRumoursButton_Click"/>
-            <Button x:Name="RumourSourceButton" Content="{DynamicResource RumourSource}"
-                    Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" HorizontalAlignment="Left" Padding="10,4" Margin="0,6,0,0" Click="RumourSourceButton_Click"/>
-            <TextBlock x:Name="RumourRefreshStatus" Text="" Foreground="#999" FontSize="12"
-                       Margin="0,4,0,0" TextWrapping="Wrap"/>
-
-            <Border Height="1" Background="#2A2A2A" Margin="0,12,0,10"/>
-            <CheckBox x:Name="RumourAutoWorldBox" Foreground="#CCC" FontSize="12"
-                      Content="{DynamicResource DetectAtlas}"
-                      Checked="RumourAutoWorldBox_Changed" Unchecked="RumourAutoWorldBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource DetectAtlasHelp}"/>
-            <Button x:Name="SetWorldRegionButton" Content="{DynamicResource SetWorld}"
-                    Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" HorizontalAlignment="Left" Padding="10,4" Margin="0,8,0,0" Click="SetWorldRegionButton_Click"/>
-            <TextBlock x:Name="WorldRegionLabel" Text="" Foreground="#999" FontSize="12"
-                       Margin="0,4,0,0" TextWrapping="Wrap"/>
-        </StackPanel>
-
-        <!-- Ritual chime helper (test branch): enable + region + chime file. -->
-        <StackPanel Grid.Row="14" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Vertical" Margin="0,14,0,0">
-            <Border Height="1" Background="#2A2A2A" Margin="0,0,0,10"/>
-            <CheckBox x:Name="RitualEnabledBox" Foreground="#CCC" FontSize="12"
-                      Content="{DynamicResource Ritual}"
-                      Checked="RitualEnabledBox_Changed" Unchecked="RitualEnabledBox_Changed"/>
-            <TextBlock Foreground="#999" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                       Text="{DynamicResource RitualHelp}"/>
-
-            <Button x:Name="SetRitualRegionButton" Content="{DynamicResource SetRitual}"
-                    Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                    FontSize="11" HorizontalAlignment="Left" Padding="10,4" Margin="0,8,0,0" Click="SetRitualRegionButton_Click"/>
-            <TextBlock x:Name="RitualRegionLabel" Text="" Foreground="#999" FontSize="12"
-                       Margin="0,4,0,0" TextWrapping="Wrap"/>
-
-            <TextBlock Text="{DynamicResource Chime}" Style="{StaticResource FieldLabel}" Margin="0,10,0,2"/>
-            <StackPanel Orientation="Horizontal">
-                <Button x:Name="BrowseChimeButton" Content="{DynamicResource Browse}"
-                        Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                        FontSize="11" Padding="10,4" Click="BrowseChimeButton_Click"/>
-                <Button x:Name="TestChimeButton" Content="{DynamicResource TestChime}"
-                        Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                        FontSize="11" Padding="14,4" Margin="6,0,0,0" Click="TestChimeButton_Click"/>
-                <Button x:Name="ResetChimeButton" Content="{DynamicResource DefaultChime}"
-                        Style="{StaticResource FlatButton}" Background="#2A2A2A" Foreground="#CCC" BorderBrush="#444"
-                        FontSize="11" Padding="10,4" Margin="6,0,0,0" Click="ResetChimeButton_Click"/>
+                <!-- ================= Ritual ================= -->
+                <TextBlock x:Name="SecRitual" Text="{DynamicResource SetNavRitual}" Style="{StaticResource S.Section}"/>
+                <Border Style="{StaticResource Ds.Card}" Padding="18,4">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <ui:ToggleSwitch DockPanel.Dock="Right" x:Name="RitualEnabledBox" VerticalAlignment="Center"
+                                             Checked="RitualEnabledBox_Changed" Unchecked="RitualEnabledBox_Changed"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Ritual}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource RitualHelp}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <Button DockPanel.Dock="Right" x:Name="SetRitualRegionButton" Content="{DynamicResource SetRitual}"
+                                    Style="{StaticResource S.Btn}" VerticalAlignment="Center" Click="SetRitualRegionButton_Click"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource SetRitualTitle}" Style="{StaticResource S.Title}"/>
+                                <TextBlock x:Name="RitualRegionLabel" Text="" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="BrowseChimeButton" Content="{DynamicResource Browse}" Style="{StaticResource S.Btn}" Click="BrowseChimeButton_Click"/>
+                                <Button x:Name="TestChimeButton" Content="{DynamicResource TestChime}" Style="{StaticResource S.Btn}" Margin="8,0,0,0" Click="TestChimeButton_Click"/>
+                                <Button x:Name="ResetChimeButton" Content="{DynamicResource DefaultChime}" Style="{StaticResource Ds.GhostButton}"
+                                        Padding="14,7" FontSize="12.5" Margin="8,0,0,0" Click="ResetChimeButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Chime}" Style="{StaticResource S.Title}"/>
+                                <TextBlock x:Name="RitualChimeLabel" Text="" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
             </StackPanel>
-            <TextBlock x:Name="RitualChimeLabel" Text="" Foreground="#999" FontSize="12"
-                       Margin="0,4,0,0" TextWrapping="Wrap"/>
-        </StackPanel>
+        </ScrollViewer>
     </Grid>
-    </ScrollViewer>
-</Window>
+</ui:FluentWindow>

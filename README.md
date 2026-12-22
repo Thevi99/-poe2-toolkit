@@ -1,3 +1,17 @@
+# poe2-toolkit
+
+ชุดเครื่องมือช่วยเล่น Path of Exile 2 (Windows) ต่อยอดจาก [PoE Ancients Price Helper](https://github.com/zixsorus/PoeAncientsPriceHelper)
+
+**เพิ่มในเวอร์ชันนี้**
+- 📈 **ตลาดสด** ราคาจาก poe.ninja ทุกหมวด + ยูนีค กราฟย้อนหลัง, watchlist, แจ้งเตือนราคา
+- 🔎 **F7 เช็คราคาทุกช่อง** ใน Ritual / กระเป๋า / stash ด้วยการจำไอคอน (พอร์ตจาก [poe-price-check](https://github.com/nokranger/poe-price-check), MIT)
+- ⛵ **Rumour เดินเรือ** อ่านป้าย Island Rumours แล้วแนะนำว่าควรไปจุดไหนคุ้มสุด (ใช้เกรดจากชีตชุมชน)
+- 🎨 UI ใหม่ทั้งหน้าหลักและหน้า Settings
+
+License: ดู [LICENSE](LICENSE) (MIT ครอบคลุมเฉพาะส่วนที่เพิ่มใน repo นี้)
+
+---
+
 # Poe Ancients Price Helper ภาษาไทย
 
 ดูราคาไอเทมใน **Path of Exile 2** ได้ขณะเปิดแผงแลกของ Verisium Remnant โปรแกรมอ่านข้อความจากภาพในกรอบที่คุณเลือก (OCR) เทียบกับราคาของลีกจาก [poe.ninja](https://poe.ninja/poe2) แล้วแสดงราคาข้างแต่ละแถว คุณคลิกผ่านป้ายราคาเพื่อเล่นเกมต่อได้เลย

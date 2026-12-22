@@ -148,10 +148,10 @@ internal sealed class RumourOverlayForm : Form
     private static string ResultSignature(IReadOnlyList<RumourResultRow> rows, Rectangle bounds)
     {
         var sb = new System.Text.StringBuilder();
-        sb.Append(bounds).Append(';');
+        sb.Append(bounds).Append(';').Append(App.ThaiUi).Append(';');
         foreach (var r in rows)
         {
-            sb.Append(r.Entry is { } e ? $"{e.Rumor}|{e.MapType}|{e.Mods}|{e.Rating}" : "unknown");
+            sb.Append(r.Entry is { } e ? $"{e.Rumor}|{e.MapType}|{e.Mods}|{e.Rating}|{e.Kind}" : "unknown");
             if (App.DebugMode) sb.Append('<').Append(r.OcrName);
             sb.Append('\n');
         }
@@ -225,13 +225,16 @@ internal sealed class RumourOverlayForm : Form
         // Build the four display columns per row. Show the MATCHED rumour name (what the program
         // resolved to) so the map/mods/rating can be sanity-checked against the real rumour; the raw OCR
         // read is only surfaced under --debug.
+        var advice = RumourAdvisor.Advise(_rows, App.ThaiUi);
         var rows = new List<(string Name, string Map, string Mods, string Rating, Color RatingColor)>(_rows.Count);
-        foreach (var row in _rows)
+        for (int ri = 0; ri < _rows.Count; ri++)
         {
+            var row = _rows[ri];
+            string star = advice.Kind == RumourAdvice.Verdict.Go && advice.Best.Contains(ri) ? "★ " : "";
             if (row.Entry is { } e)
                 rows.Add((
-                    App.DebugMode ? $"{e.Rumor}  <- {row.OcrName}" : e.Rumor,
-                    e.MapType, e.Mods, e.Rating,
+                    star + (App.DebugMode ? $"{e.Rumor}  <- {row.OcrName}" : e.Rumor),
+                    e.Kind.Length > 0 ? $"{e.MapType} · {e.Kind}" : e.MapType, e.Mods, e.Rating,
                     RumourRating.Color(RumourRating.Tier(e.Rating))));
             else
                 rows.Add((
@@ -257,6 +260,23 @@ internal sealed class RumourOverlayForm : Form
         int headerH = _headerFont.Height;
         int blockW = PadX * 2 + nameW + ColGap + mapW + ColGap + modsW + ColGap + ratingW;
         int blockH = PadY * 2 + headerH + HeaderGap + rows.Count * rowH + (rows.Count - 1) * RowGap;
+
+        // Recommendation footer: verdict (+ why) and the hidden-rumour tip.
+        var footer = new List<(string Text, Font Font, Color Color)>();
+        if (advice.Kind != RumourAdvice.Verdict.None)
+        {
+            footer.Add((advice.Headline, _nameFont, advice.Kind == RumourAdvice.Verdict.Go
+                ? Color.FromArgb(255, 215, 90) : Color.FromArgb(255, 120, 120)));
+            if (advice.Detail is { } d) footer.Add((d, _detailFont, Color.FromArgb(215, 215, 220)));
+        }
+        if (advice.Tip is { } tip) footer.Add((tip, _headerFont, Color.FromArgb(150, 160, 180)));
+        int footerH = 0;
+        foreach (var (text, font, _) in footer)
+        {
+            blockW = Math.Max(blockW, PadX * 2 + Measure(g, text, font));
+            footerH += font.Height + 3;
+        }
+        if (footer.Count > 0) blockH += HeaderGap * 2 + footerH;
 
         var pos = RumourOverlayLayout.Position(_panelBounds, new Size(blockW, blockH), _screenBounds, Gap);
         var block = new Rectangle(pos.X, pos.Y, blockW, blockH);
@@ -294,12 +314,28 @@ internal sealed class RumourOverlayForm : Form
         int dy = (_nameFont.Height - _detailFont.Height) / 2;
         foreach (var (name, map, mods, rating, ratingColor) in rows)
         {
-            g.DrawString(name, _nameFont, nameBrush, nameX, y);
+            if (name.StartsWith('★'))
+                using (var gold = new SolidBrush(Color.FromArgb(255, 215, 90))) g.DrawString(name, _nameFont, gold, nameX, y);
+            else
+                g.DrawString(name, _nameFont, nameBrush, nameX, y);
             g.DrawString(map, _detailFont, detailBrush, mapX, y + dy);
             g.DrawString(mods, _detailFont, detailBrush, modsX, y + dy);
             using (var ratingBrush = new SolidBrush(ratingColor))
                 g.DrawString(rating, _ratingFont, ratingBrush, ratingX, y);
             y += rowH + RowGap;
+        }
+
+        if (footer.Count > 0)
+        {
+            y += HeaderGap * 2 - RowGap;
+            using (var sepPen = new Pen(Color.FromArgb(90, 95, 110), 1))
+                g.DrawLine(sepPen, block.Left + PadX, y - HeaderGap, block.Right - PadX, y - HeaderGap);
+            foreach (var (text, font, color) in footer)
+            {
+                using var brush = new SolidBrush(color);
+                g.DrawString(text, font, brush, nameX, y);
+                y += font.Height + 3;
+            }
         }
     }
 

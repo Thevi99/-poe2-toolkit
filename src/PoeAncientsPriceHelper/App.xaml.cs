@@ -49,13 +49,14 @@ public partial class App : System.Windows.Application
     // Held as one immutable record behind a single volatile reference so the hook thread always reads a
     // consistent set (a Chord is a two-field struct — it can't be `volatile` and a plain field could tear
     // across threads). Writers are UI-thread only, so the read-modify-write in the setters can't race.
-    private sealed record HotkeyBindings(Chord Debug, Chord Calibrate, Chord RitualCalibrate);
+    private sealed record HotkeyBindings(Chord Debug, Chord Calibrate, Chord RitualCalibrate, Chord IconScan);
     private static volatile HotkeyBindings _bindings = new(
         HotkeyBinding.DefaultDebug, HotkeyBinding.DefaultCalibrate,
-        HotkeyBinding.DefaultRitualCalibrate);
+        HotkeyBinding.DefaultRitualCalibrate, HotkeyBinding.DefaultIconScan);
     internal static void SetDebugChord(Chord chord) => _bindings = _bindings with { Debug = chord };
     internal static void SetCalibrateChord(Chord chord) => _bindings = _bindings with { Calibrate = chord };
     internal static void SetRitualCalibrateChord(Chord chord) => _bindings = _bindings with { RitualCalibrate = chord };
+    internal static void SetIconScanChord(Chord chord) => _bindings = _bindings with { IconScan = chord };
 
     // Live modifier state, updated as modifier keys go down/up so a key release can be matched as a full
     // chord (#46). Enum with an int base ⇒ safe to mark volatile for the hook thread.
@@ -150,7 +151,7 @@ public partial class App : System.Windows.Application
             if (mod != Modifiers.None) _mods |= mod;   // track modifier state even during a rebind capture
             if (_capturing) return;   // rebind in progress: swallow keys from their normal actions
             // ESC closes the in-game panel — hide the overlay the instant the key goes down.
-            if (code == KeyCode.VcEscape) { DismissOverlay(); DismissRumour(); }
+            if (code == KeyCode.VcEscape) { DismissOverlay(); DismissRumour(); IconPrice.IconPriceOverlayManager.HideNow(); }
         };
         _hook.KeyReleased += (_, ev) =>
         {
@@ -170,6 +171,7 @@ public partial class App : System.Windows.Application
             if (chord == b.Debug) FireHotkey(chord, PriceOverlayManager.ToggleDebug);
             else if (chord == b.Calibrate) FireHotkey(chord, InvokeCalibrate);
             else if (chord == b.RitualCalibrate) FireHotkey(chord, InvokeRitualCalibrate);
+            else if (chord == b.IconScan) FireHotkey(chord, InvokeIconScan);
             // Debug-only one-shot rumour read (#34 spine). F8 triggers a full-screen detect + overlay;
             // the WORLD-gated auto-detect loop (#35) supersedes this manual trigger.
             else if (DebugMode && chord == new Chord(KeyCode.VcF8)) InvokeRumourScan();
@@ -253,6 +255,7 @@ public partial class App : System.Windows.Application
         if (target != HotkeyBinding.Action.Debug && chord == b.Debug) return true;
         if (target != HotkeyBinding.Action.Calibrate && chord == b.Calibrate) return true;
         if (target != HotkeyBinding.Action.RitualCalibrate && chord == b.RitualCalibrate) return true;
+        if (target != HotkeyBinding.Action.IconScan && chord == b.IconScan) return true;
         return false;
     }
 
@@ -286,6 +289,9 @@ public partial class App : System.Windows.Application
         if (CalibrationOverlay.IsActive) return;
         Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.RunRitualCalibration());
     }
+
+    private static void InvokeIconScan() =>
+        Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.ToggleIconScan());
 
     private static void InvokeRumourScan() =>
         Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.RunRumourScanOnce());

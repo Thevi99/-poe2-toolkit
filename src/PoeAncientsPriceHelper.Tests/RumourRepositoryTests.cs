@@ -57,7 +57,7 @@ public class RumourRepositoryTests
     {
         var entry = Bundled.Resolve("It's Warm");
         Assert.NotNull(entry);
-        Assert.Equal("Lush Island", entry!.MapType);
+        Assert.Equal("Grazed Praire", entry!.MapType);   // per the current community sheet
     }
 
     [Theory]
@@ -87,19 +87,28 @@ public class RumourRepositoryTests
     // The skeleton fallback must NOT manufacture matches: a rumour genuinely absent from the data, and a
     // stray non-name line, both stay unmatched (measured well below the threshold).
     [Theory]
-    [InlineData("Waww but riskv")]        // an in-game rumour with no sheet entry under this name
-    [InlineData("WatL but Visklê")]       // ditto — must stay unmatched even with the low-confidence tier
     [InlineData("Rarity Rogue Exiles")]   // a mods line that leaked into the read
     public void Resolve_SkeletonDoesNotFalseMatch(string ocr)
     {
         Assert.Null(Bundled.Resolve(ocr));
     }
 
+    // "Warm but risky..." used to have no sheet entry; the current sheet lists it as the alternate wording of
+    // "It's Warm", so even the badly-garbled OCR reads now resolve to it.
+    [Theory]
+    [InlineData("Waww but riskv")]
+    [InlineData("WatL but Visklê")]
+    [InlineData("Warm but risky...")]
+    public void Resolve_WarmButRisky_ResolvesViaSheetAlias(string ocr)
+    {
+        Assert.Equal("Grazed Praire", Bundled.Resolve(ocr)?.MapType);
+    }
+
     // Rating tiers (and their parenthetical notes) are display strings preserved verbatim.
     [Theory]
-    [InlineData("Unknown Ruins", "B (see notes)")]
-    [InlineData("Bleak and Awful", "F(see notes)")]
-    [InlineData("Aldurs", "S+(is a gamble)")]
+    [InlineData("Unknown Ruins", "B")]
+    [InlineData("Bleak and Awful", "F")]
+    [InlineData("Aldurs", "S+ (RNG)")]
     public void Resolve_RatingSuffix_PreservedVerbatim(string ocr, string expectedRating)
     {
         var entry = Bundled.Resolve(ocr);

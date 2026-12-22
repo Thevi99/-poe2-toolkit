@@ -12,7 +12,7 @@ namespace PoeAncientsPriceHelper;
 // (passed in), so changes are visible there immediately; every change persists on the spot via
 // ConfigStore.Save — there is no OK/Cancel, just close. Hotkey changes also re-arm the live global
 // hook through App; theme changes apply app-wide via ThemePresets so both windows update live.
-public partial class SettingsWindow : Window
+public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
 {
     private readonly AppConfig _config;
     private readonly Func<Task<RumourRefreshResult>>? _refreshRumours;
@@ -40,6 +40,7 @@ public partial class SettingsWindow : Window
         DebugHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.DebugHotkey, HotkeyBinding.DefaultDebug));
         CalibrateHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.CalibrateHotkey, HotkeyBinding.DefaultCalibrate));
         RitualHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate));
+        IconScanHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan));
 
         ThemeBox.ItemsSource = ThemePresets.Names;
         ThemeBox.SelectedItem = ThemePresets.Resolve(_config.Theme);
@@ -254,7 +255,7 @@ public partial class SettingsWindow : Window
 
     // The community spreadsheet the rumour ratings come from (public read-only view).
     private const string RumourSheetUrl =
-        "https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/htmlview";
+        "https://docs.google.com/spreadsheets/d/1HSaQD2JI-Iw7hJdAee9UHHn1uAipcBCH0TBkEmdHzyc/htmlview";
 
     private void RumourSourceButton_Click(object sender, RoutedEventArgs e)
     {
@@ -377,6 +378,9 @@ public partial class SettingsWindow : Window
     private void RebindRitualButton_Click(object sender, RoutedEventArgs e) =>
         BeginRebind(HotkeyBinding.Action.RitualCalibrate, RebindRitualButton, RitualHotkeyLabel);
 
+    private void RebindIconScanButton_Click(object sender, RoutedEventArgs e) =>
+        BeginRebind(HotkeyBinding.Action.IconScan, RebindIconScanButton, IconScanHotkeyLabel);
+
     private void BeginRebind(HotkeyBinding.Action action, Button button, TextBlock label)
     {
         _rebindAction = action;
@@ -405,6 +409,10 @@ public partial class SettingsWindow : Window
                     case HotkeyBinding.Action.RitualCalibrate:
                         _config.RitualCalibrateHotkey = HotkeyBinding.ToStorage(chord);
                         App.SetRitualCalibrateChord(chord);
+                        break;
+                    case HotkeyBinding.Action.IconScan:
+                        _config.IconScanHotkey = HotkeyBinding.ToStorage(chord);
+                        App.SetIconScanChord(chord);
                         break;
                 }
                 ConfigStore.Save(_config);
@@ -435,5 +443,36 @@ public partial class SettingsWindow : Window
         RebindDebugButton.IsEnabled = enabled;
         RebindCalibrateButton.IsEnabled = enabled;
         RebindRitualButton.IsEnabled = enabled;
+        RebindIconScanButton.IsEnabled = enabled;
+    }
+
+    // Sidebar: scroll the matching section header to the top of the content pane.
+    private bool _syncingNav;
+
+    private void SettingsNav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_syncingNav || !IsLoaded || sender is not FrameworkElement { Tag: string name } || FindName(name) is not FrameworkElement target) return;
+        var y = target.TransformToAncestor(SettingsPanel).Transform(new System.Windows.Point(0, 0)).Y;
+        SettingsScroll.ScrollToVerticalOffset(Math.Max(0, y - 4));
+    }
+
+    // Scroll-spy: highlight the section whose header was last scrolled past.
+    private void SettingsScroll_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (!IsLoaded) return;
+        var pairs = new (FrameworkElement Sec, System.Windows.Controls.RadioButton Nav)[]
+        {
+            (SecGeneral, NavGeneral), (SecHotkeys, NavHotkeys), (SecPricing, NavPricing), (SecRumours, NavRumours), (SecRitual, NavRitual),
+        };
+        var current = pairs[0].Nav;
+        bool atBottom = SettingsScroll.VerticalOffset >= SettingsScroll.ScrollableHeight - 1 && SettingsScroll.ScrollableHeight > 0;
+        foreach (var (sec, nav) in pairs)
+            if (sec.TransformToAncestor(SettingsPanel).Transform(new System.Windows.Point(0, 0)).Y <= SettingsScroll.VerticalOffset + 60)
+                current = nav;
+        if (atBottom) current = pairs[^1].Nav;
+        if (current.IsChecked == true) return;
+        _syncingNav = true;
+        current.IsChecked = true;
+        _syncingNav = false;
     }
 }

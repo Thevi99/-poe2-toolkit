@@ -22,7 +22,7 @@ internal static class RumourRefresher
     // The sheet's CSV export. Google issues a cross-host 307 to googleusercontent; HttpClient follows
     // it automatically (AllowAutoRedirect defaults on).
     public const string CsvUrl =
-        "https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/export?format=csv&gid=0";
+        "https://docs.google.com/spreadsheets/d/1HSaQD2JI-Iw7hJdAee9UHHn1uAipcBCH0TBkEmdHzyc/export?format=csv&gid=0";
 
     public static async Task<RumourRefreshResult> RefreshAsync(
         HttpClient http, string? cachePath = null, CancellationToken ct = default)

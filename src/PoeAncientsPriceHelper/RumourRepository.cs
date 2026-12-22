@@ -5,7 +5,9 @@ namespace PoeAncientsPriceHelper;
 // One Island/Expedition rumour row from the bundled snapshot (or a later sheet refresh, #37).
 // Mods stay as the source's slash-separated string; Rating keeps its tier verbatim, including any
 // "(see notes)" / "(is a gamble)" suffix — both are display strings, not parsed further here.
-internal sealed record RumourEntry(string Rumor, string MapType, string Mods, string Rating);
+// Kind = "Grand Expedition" / "Unique Map" / "Boss" / "Saga" (from the sheet's name suffix or section);
+// Note = any extra remark the sheet attaches (e.g. why Fallen Stars is the best pick). Both optional.
+internal sealed record RumourEntry(string Rumor, string MapType, string Mods, string Rating, string Kind = "", string Note = "");
 
 // Loads the bundled rumour data and resolves an OCR'd rumour name to its row. Matching mirrors the
 // price resolver in ScanEngine (exact → prefix → fuzzy) because the inputs have the same shape:
@@ -61,7 +63,7 @@ internal sealed class RumourRepository
     }
 
     // Where a sheet refresh (#37) caches its data, in the persistent data folder (survives updates).
-    public static string CachePath => Path.Combine(AppPaths.DataDir, "rumours_cache.json");
+    public static string CachePath => Path.Combine(AppPaths.DataDir, "rumours_cache_v2.json");   // v2: Thai community sheet (kind/note columns)
 
     // Prefer a previously-refreshed cache if present, otherwise the bundled snapshot. `cacheFile` is
     // injectable purely so tests can exercise the preference without touching the real data folder.

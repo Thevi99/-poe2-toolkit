@@ -8,8 +8,11 @@ using Velopack;
 
 namespace PoeAncientsPriceHelper;
 
-public partial class MainWindow : Window
+public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 {
+    private Market.MarketService? _market;
+    private Market.MarketViewModel? _marketVm;
+
     private readonly AppConfig _config;
     private PriceRepository? _repo;
     private IconCache? _icons;
@@ -73,6 +76,7 @@ public partial class MainWindow : Window
     {
         AppPaths.LogActivity($"app started {VersionLabel.Text} debug={App.DebugMode} calibrated={_config.IsCalibrated}");
         PopulateFields();
+        InitMarket();
         // When already running in debug mode the relaunch is pointless — repurpose the link to open the
         // folder the logs land in. App.DebugMode is settled by now (it's set in App.OnStartup, before the
         // window's Loaded fires).
@@ -215,6 +219,7 @@ public partial class MainWindow : Window
         App.SetDebugChord(HotkeyBinding.ParseChord(_config.DebugHotkey, HotkeyBinding.DefaultDebug));
         App.SetCalibrateChord(HotkeyBinding.ParseChord(_config.CalibrateHotkey, HotkeyBinding.DefaultCalibrate));
         App.SetRitualCalibrateChord(HotkeyBinding.ParseChord(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate));
+        App.SetIconScanChord(HotkeyBinding.ParseChord(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan));
         UpdateRegionLabel();
         ThemePresets.Apply(ThemePresets.Resolve(_config.Theme));
         _loading = false;
@@ -231,6 +236,7 @@ public partial class MainWindow : Window
         new SettingsWindow(_config, RefreshRumourDataAsync) { Owner = this }.ShowDialog();
         if (before != (_config.GameLanguage, _config.ScrollTrackingEnabled, _config.CaptureBackend))
             RestartScanning("settings changed");
+        RefreshHotkeyList();
         if (uiLanguage != _config.UiLanguage)
         {
             ShowUpdateLink();
@@ -602,8 +608,20 @@ public partial class MainWindow : Window
         EnsureScanning(explainOcr: true);
     }
 
-    private void UpdateScanStatus() =>
-        ScanStatusLabel.Text = UiText.Get(_engine switch
+    private void UpdateScanStatus()
+    {
+        ScanStatusLabel.Text = UiText.Get(ScanStatusKey());
+        SideScanStatus.Text = ScanStatusLabel.Text;
+        ScanDot.Fill = (System.Windows.Media.Brush)FindResource(_engine switch
+        {
+            { PausedFor: null } => "Ds.Up",
+            not null => "Ds.Gold",
+            _ when !_config.IsCalibrated || !_pricesReady => "Ds.TextFaint",
+            _ => "Ds.Down",
+        });
+    }
+
+    private string ScanStatusKey() => (_engine switch
         {
             { PausedFor: ScanEngine.PauseReason.Calibrating } => "ScanCalibrating",
             { PausedFor: ScanEngine.PauseReason.GameNotInFront } => "ScanWaitGame",
@@ -665,6 +683,159 @@ public partial class MainWindow : Window
         Close();   // routes through Window_Closing for the normal shutdown/cleanup
     }
 
+    // Live market tab: its own poe.ninja feed (all categories, sparklines, history) on a fast cadence.
+    private void InitMarket()
+    {
+        if (_market is not null) return;
+        // Brand accent for WPF-UI controls (checkboxes, focus rings, progress) instead of the Windows accent.
+        Wpf.Ui.Appearance.ApplicationAccentColorManager.Apply(System.Windows.Media.Color.FromRgb(0x7C, 0x9C, 0xFF), Wpf.Ui.Appearance.ApplicationTheme.Dark);
+        LiveChartsCore.LiveCharts.Configure(c => LiveChartsCore.SkiaSharpView.ThemesExtensions.AddDarkTheme(c, null));
+        _market = new Market.MarketService(_http);
+        _marketVm = new Market.MarketViewModel(_config, _market, new Market.ItemImageCache(_http), Dispatcher);
+        _marketVm.AlertRaised += OnMarketAlert;
+        MarketPage.DataContext = _marketVm;
+        AlertsToggle.IsChecked = _config.MarketAlertsEnabled;
+        RefreshHotkeyList();
+        _marketVm.Start(_config.LeagueName);
+    }
+
+    private void OnMarketAlert(string title, string body)
+    {
+        MarketPage.ShowToast(title, body);
+        System.Media.SystemSounds.Asterisk.Play();
+        // When the window is hidden in the tray (or behind the game) surface it as a Windows balloon too.
+        if (!IsVisible || !IsActive)
+        {
+            EnsureTrayIcon();
+            bool wasVisible = _trayIcon!.Visible;
+            _trayIcon.Visible = true;
+            _trayIcon.ShowBalloonTip(5000, title, body, System.Windows.Forms.ToolTipIcon.Info);
+            if (!wasVisible && IsVisible) _trayIcon.Visible = false;
+        }
+    }
+
+    private void AlertsToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading || _market is null) return;
+        _config.MarketAlertsEnabled = AlertsToggle.IsChecked == true;
+        ConfigStore.Save(_config);
+    }
+
+    private void Nav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (MarketPage is null || ScannerPage is null) return;
+        bool market = sender == NavMarket;
+        MarketPage.Visibility = market ? Visibility.Visible : Visibility.Collapsed;
+        ScannerPage.Visibility = market ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void RefreshHotkeyList()
+    {
+        string K(string stored, Chord fallback) => HotkeyBinding.Display(HotkeyBinding.ParseChord(stored, fallback));
+        HotkeyList.ItemsSource = new[]
+        {
+            new KeyValuePair<string, string>(K(_config.CalibrateHotkey, HotkeyBinding.DefaultCalibrate), UiText.Get("CalibrateKey")),
+            new KeyValuePair<string, string>(K(_config.DebugHotkey, HotkeyBinding.DefaultDebug), UiText.Get("DebugKey")),
+            new KeyValuePair<string, string>(K(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate), UiText.Get("RitualKey")),
+            new KeyValuePair<string, string>(K(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan), UiText.Get("IconScanHint")),
+            new KeyValuePair<string, string>("Ctrl + F", UiText.Get("MkSearch")),
+        };
+    }
+
+    // ---- F7 icon scan: price every recognised slot of a Ritual / inventory / stash grid -------------
+    // Ported from poe-price-check (Nokranger, MIT). Uses the live market snapshot for prices + icon art.
+    private IconPrice.IconStore? _iconStore;
+    private CancellationTokenSource? _iconScanCts;
+    private bool _iconScanBusy;
+    private readonly System.Windows.Threading.DispatcherTimer _iconHideTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private DateTime _iconHideAt = DateTime.MaxValue;
+
+    internal void ToggleIconScan()
+    {
+        if (IconPrice.IconPriceOverlayManager.IsShowingResult) { HideIconOverlay(); return; }
+        if (_iconScanBusy) return;
+        _ = RunIconScanAsync();
+    }
+
+    private void HideIconOverlay()
+    {
+        _iconHideTimer.Stop();
+        IconPrice.IconPriceOverlayManager.HideNow();
+    }
+
+    private void ShowIconStatus(System.Drawing.Rectangle area, string status, string detail, TimeSpan? autoHide = null)
+    {
+        IconPrice.IconPriceOverlayManager.Present(area, [], _config.DisplayCurrency, status, detail, _icons, isResult: false);
+        _iconHideAt = autoHide is { } t ? DateTime.Now + t : DateTime.MaxValue;
+        EnsureIconHideTimer();
+    }
+
+    private void EnsureIconHideTimer()
+    {
+        if (_iconHideTimer.IsEnabled) return;
+        _iconHideTimer.Tick -= IconHideTick;
+        _iconHideTimer.Tick += IconHideTick;
+        _iconHideTimer.Start();
+    }
+
+    // Tags must never linger over gameplay: hide when the game loses focus, or when a status card expires.
+    private void IconHideTick(object? sender, EventArgs e)
+    {
+        if (_iconScanBusy) return;
+        bool gameFront = GameWindow.TryGet(out var g) && g.IsForeground;
+        if (DateTime.Now >= _iconHideAt || (IconPrice.IconPriceOverlayManager.IsShowingResult && !gameFront))
+            HideIconOverlay();
+    }
+
+    private async Task RunIconScanAsync()
+    {
+        _iconScanBusy = true;
+        _iconScanCts = new CancellationTokenSource();
+        var area = GameWindow.TryGet(out var gw) ? gw.ClientBounds
+            : (System.Windows.Forms.Screen.PrimaryScreen?.Bounds ?? new System.Drawing.Rectangle(0, 0, 1920, 1080));
+        try
+        {
+            if (_market?.Current is not { } snap)
+            {
+                ShowIconStatus(area, UiText.Get("IconNoPrices"), "", TimeSpan.FromSeconds(4));
+                return;
+            }
+            // Capture first, before any status card is drawn over the game.
+            var shot = await Task.Run(IconPrice.IconScan.Capture);
+            var index = IconPrice.IconScan.BuildIndex(snap);
+            _iconStore ??= new IconPrice.IconStore(_http);
+            var started = DateTime.Now;
+            var library = await _iconStore.LoadAsync(index.Keys, (done, total) => Dispatcher.BeginInvoke(() =>
+                ShowIconStatus(area, UiText.Format("IconLoading", done, total), UiText.Get("IconLoadingHint"))),
+                _iconScanCts.Token);
+            if ((DateTime.Now - started).TotalSeconds > 1)
+                ShowIconStatus(area, UiText.Get("IconScanning"), "");
+            var result = await IconPrice.IconScan.ScanAsync(shot.Pixels, shot.Width, shot.Height, shot.Area, library, index);
+            AppPaths.LogActivity($"icon scan: {result.Grids} grids, {result.Rows.Count} items, library {library.Count}");
+            if (result.Rows.Count == 0)
+            {
+                ShowIconStatus(area, UiText.Get(result.Grids == 0 ? "IconNoGrid" : "IconNoItems"), UiText.Get("IconNoGridHint"),
+                    TimeSpan.FromSeconds(5));
+                return;
+            }
+            var cur = _config.DisplayCurrency;
+            var total = result.Rows.Select(r => r.Price(cur)).Where(p => p is not null).Select(p => p!.Value).ToList();
+            string key = UiText.Format("IconKeyHint", HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan)));
+            string detail = _iconStore.Failed > 0 ? key + " · " + UiText.Format("IconSomeFailed", _iconStore.Failed) : key;
+            IconPrice.IconPriceOverlayManager.Present(result.Area, result.Rows, cur,
+                UiText.Format("IconFound", result.Rows.Count), detail, _icons, isResult: true);
+            _iconHideAt = DateTime.MaxValue;
+            EnsureIconHideTimer();
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            AppPaths.LogActivity($"icon scan failed: {ex.GetType().Name}: {ex.Message}");
+            ShowIconStatus(area, UiText.Get("IconFailed"), ex.Message, TimeSpan.FromSeconds(5));
+        }
+        finally { _iconScanBusy = false; }
+    }
+
     private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
     {
         _updateTimer.Stop();
@@ -673,10 +844,14 @@ public partial class MainWindow : Window
         _engine?.Dispose();
         _rumourEngine?.Dispose();
         RumourOverlayManager.Close();
+        _iconScanCts?.Cancel();
+        IconPrice.IconPriceOverlayManager.Close();
         _rumourCapture?.Dispose();
         _ritualEngine?.Dispose();
         _ritualChime?.Dispose();
         _ritualCapture?.Dispose();
+        _marketVm?.Dispose();
+        _market?.Dispose();
         _repo?.Dispose();
         _icons?.Dispose();
         _http.Dispose();
@@ -693,6 +868,7 @@ public partial class MainWindow : Window
             LeagueBox.IsEnabled = false;  // disable during reload
             _config.LeagueName = league;
             ConfigStore.Save(_config);
+            _marketVm?.Start(league);
             await StartupAsync();   // re-fetch prices for the newly selected league
         }
         finally
