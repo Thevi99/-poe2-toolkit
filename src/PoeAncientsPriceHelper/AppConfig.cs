@@ -127,6 +127,23 @@ internal sealed class AppConfig
     public string RitualCalibrateHotkey { get; set; } = "VcF6";
     // Icon scan (price every recognised slot in a Ritual / inventory / stash grid). Default F7.
     public string IconScanHotkey { get; set; } = "VcF7";
+    // Map crafting helper: hotkey that copies the hovered Waystone / Precursor Tablet and shows the
+    // mod check card. Default F9. Same storage form as the other hotkeys.
+    public string CraftHotkey { get; set; } = "VcF9";
+    // Farming plan the waystone score is computed for (a strategy id from craft_data.json).
+    public string CraftStrategy { get; set; } = "general";
+    // Mod ids the player can't run with this build; a map carrying one is flagged "don't run".
+    // Initialised empty so Newtonsoft's append-on-load can't duplicate a default list.
+    public List<string> CraftBlockedMods { get; set; } = [];
+    // Use the advanced copy (Ctrl+Alt+C) so prefixes and suffixes are known.
+    public bool CraftAdvancedCopy { get; set; } = true;
+    // Seconds the card stays up before hiding itself (Esc or the hotkey again hides it sooner).
+    public int CraftCardSeconds { get; set; } = 12;
+
+    // Expedition page: the chosen farming goal and the runes the user never takes at a Remnant.
+    public string ExpeditionGoal { get; set; } = "grand";
+    public List<string> ExpeditionAvoidRunes { get; set; } = [];
+
     // The user-drawn ritual counter region, absolute physical screen px (mirrors RegionRect).
     public int RitualRegionX { get; set; }
     public int RitualRegionY { get; set; }

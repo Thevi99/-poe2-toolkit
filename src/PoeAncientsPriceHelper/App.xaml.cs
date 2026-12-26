@@ -49,14 +49,15 @@ public partial class App : System.Windows.Application
     // Held as one immutable record behind a single volatile reference so the hook thread always reads a
     // consistent set (a Chord is a two-field struct — it can't be `volatile` and a plain field could tear
     // across threads). Writers are UI-thread only, so the read-modify-write in the setters can't race.
-    private sealed record HotkeyBindings(Chord Debug, Chord Calibrate, Chord RitualCalibrate, Chord IconScan);
+    private sealed record HotkeyBindings(Chord Debug, Chord Calibrate, Chord RitualCalibrate, Chord IconScan, Chord Craft);
     private static volatile HotkeyBindings _bindings = new(
         HotkeyBinding.DefaultDebug, HotkeyBinding.DefaultCalibrate,
-        HotkeyBinding.DefaultRitualCalibrate, HotkeyBinding.DefaultIconScan);
+        HotkeyBinding.DefaultRitualCalibrate, HotkeyBinding.DefaultIconScan, HotkeyBinding.DefaultCraft);
     internal static void SetDebugChord(Chord chord) => _bindings = _bindings with { Debug = chord };
     internal static void SetCalibrateChord(Chord chord) => _bindings = _bindings with { Calibrate = chord };
     internal static void SetRitualCalibrateChord(Chord chord) => _bindings = _bindings with { RitualCalibrate = chord };
     internal static void SetIconScanChord(Chord chord) => _bindings = _bindings with { IconScan = chord };
+    internal static void SetCraftChord(Chord chord) => _bindings = _bindings with { Craft = chord };
 
     // Live modifier state, updated as modifier keys go down/up so a key release can be matched as a full
     // chord (#46). Enum with an int base ⇒ safe to mark volatile for the hook thread.
@@ -121,16 +122,32 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        // Headless craft-card preview: parse an item text file and render the overlay card to a PNG.
+        //   PoeAncientsPriceHelper.exe --craft-test <itemText.txt> <out.png> [strategyId] [th] [blockedId,...]
+        if (e.Args.Length >= 3 && e.Args[0] == "--craft-test")
+        {
+            Environment.Exit(RunCraftTest(e.Args) ? 0 : 1);
+            return;
+        }
+
         base.OnStartup(e);
 
         // Refuse to start a second copy: only one instance owns the global hook + overlay.
         _instanceMutex = new Mutex(initiallyOwned: true, InstanceMutexName, out bool createdNew);
         if (!createdNew)
         {
+            // The running copy is often hidden in the tray, where it has no window handle to focus —
+            // so the relaunch used to do nothing visible and the app looked gone. Ask it to show itself.
+            try
+            {
+                if (EventWaitHandle.TryOpenExisting(ShowEventName, out var show)) { using (show) show.Set(); }
+            }
+            catch { /* fall back to focusing a visible window */ }
             FocusExistingInstance();
             Shutdown();
             return;
         }
+        ListenForShowRequests();
 
         if (e.Args.Contains("--debug"))
         {
@@ -146,15 +163,17 @@ public partial class App : System.Windows.Application
         _hook = new TaskPoolGlobalHook(parallelismLevel: 1, GlobalHookType.Keyboard);
         _hook.KeyPressed += (_, ev) =>
         {
+            if (ev.IsEventSimulated) return;   // our own Ctrl+C from the craft check
             var code = ev.Data.KeyCode;
             var mod = HotkeyBinding.ModifierOf(code);
             if (mod != Modifiers.None) _mods |= mod;   // track modifier state even during a rebind capture
             if (_capturing) return;   // rebind in progress: swallow keys from their normal actions
             // ESC closes the in-game panel — hide the overlay the instant the key goes down.
-            if (code == KeyCode.VcEscape) { DismissOverlay(); DismissRumour(); IconPrice.IconPriceOverlayManager.HideNow(); }
+            if (code == KeyCode.VcEscape) { DismissOverlay(); DismissRumour(); IconPrice.IconPriceOverlayManager.HideNow(); Crafting.CraftOverlayManager.HideNow(); }
         };
         _hook.KeyReleased += (_, ev) =>
         {
+            if (ev.IsEventSimulated) return;
             var code = ev.Data.KeyCode;
             var mod = HotkeyBinding.ModifierOf(code);
             var heldMods = _mods;                       // modifiers held at the instant of release
@@ -172,6 +191,7 @@ public partial class App : System.Windows.Application
             else if (chord == b.Calibrate) FireHotkey(chord, InvokeCalibrate);
             else if (chord == b.RitualCalibrate) FireHotkey(chord, InvokeRitualCalibrate);
             else if (chord == b.IconScan) FireHotkey(chord, InvokeIconScan);
+            else if (chord == b.Craft) FireHotkey(chord, InvokeCraftCheck);
             // Debug-only one-shot rumour read (#34 spine). F8 triggers a full-screen detect + overlay;
             // the WORLD-gated auto-detect loop (#35) supersedes this manual trigger.
             else if (DebugMode && chord == new Chord(KeyCode.VcF8)) InvokeRumourScan();
@@ -256,6 +276,7 @@ public partial class App : System.Windows.Application
         if (target != HotkeyBinding.Action.Calibrate && chord == b.Calibrate) return true;
         if (target != HotkeyBinding.Action.RitualCalibrate && chord == b.RitualCalibrate) return true;
         if (target != HotkeyBinding.Action.IconScan && chord == b.IconScan) return true;
+        if (target != HotkeyBinding.Action.Craft && chord == b.Craft) return true;
         return false;
     }
 
@@ -293,6 +314,9 @@ public partial class App : System.Windows.Application
     private static void InvokeIconScan() =>
         Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.ToggleIconScan());
 
+    private static void InvokeCraftCheck() =>
+        Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.RunCraftCheck());
+
     private static void InvokeRumourScan() =>
         Current?.Dispatcher.BeginInvoke(() => (Current.MainWindow as MainWindow)?.RunRumourScanOnce());
 
@@ -321,6 +345,28 @@ public partial class App : System.Windows.Application
         lock (_clickGate) { _clickWatcher?.Dispose(); _clickWatcher = null; }
         _instanceMutex?.Dispose();
         base.OnExit(e);
+    }
+
+    // A second launch signals this event; the running copy restores its window (from the tray too).
+    private const string ShowEventName = @"Local\PoeAncientsPriceHelper.Show";
+    private static EventWaitHandle? _showEvent;
+
+    private void ListenForShowRequests()
+    {
+        try
+        {
+            _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
+            var t = new Thread(() =>
+            {
+                while (true)
+                {
+                    try { _showEvent.WaitOne(); } catch { return; }   // disposed on exit
+                    Dispatcher.BeginInvoke(() => (MainWindow as MainWindow)?.RestoreFromTray());
+                }
+            }) { IsBackground = true, Name = "ShowRequestListener" };
+            t.Start();
+        }
+        catch { /* best effort: without it a relaunch only focuses a visible window */ }
     }
 
     // Bring the already-running instance's window to the foreground so the user gets feedback that
@@ -367,6 +413,30 @@ public partial class App : System.Windows.Application
         {
             Console.Error.WriteLine($"[Diagnostics] relaunch with --debug failed: {ex.Message}");
             _instanceMutex = new Mutex(initiallyOwned: true, InstanceMutexName, out _);   // restore the guard
+            return false;
+        }
+    }
+
+    private static bool RunCraftTest(string[] args)
+    {
+        try
+        {
+            var item = Crafting.ItemText.Parse(System.IO.File.ReadAllText(args[1]));
+            if (item is null) { Console.Error.WriteLine("not an item"); return false; }
+            var config = new AppConfig
+            {
+                CraftStrategy = args.Length > 3 ? args[3] : "general",
+                CraftBlockedMods = args.Length > 5 ? [.. args[5].Split(',', StringSplitOptions.RemoveEmptyEntries)] : [],
+            };
+            var craft = new Crafting.CraftService(() => null);
+            var eval = craft.Evaluate(item, config);
+            bool thai = args.Length > 4 && args[4] == "th";
+            Crafting.CraftOverlayForm.SavePreview(craft.BuildCard(eval, thai, "F9"), args[2]);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            try { System.IO.File.WriteAllText(args[2] + ".error.txt", ex.ToString()); } catch { }
             return false;
         }
     }

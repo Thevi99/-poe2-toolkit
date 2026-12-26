@@ -56,7 +56,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     // Minimize-to-tray (#2). The window hides to a tray icon on minimize and restores from it; the X
     // button still fully exits. Scanning is independent of this window, so it keeps running in the tray.
     private System.Windows.Forms.NotifyIcon? _trayIcon;
-    private bool _trayBalloonShown;
 
     // The hotkeys (Debug, Calibrate, Ritual area) live on the App-level SharpHook hook and are
     // user-configurable — no Win32 RegisterHotKey here anymore.
@@ -98,7 +97,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         // Also skipped when the selected OCR is unavailable: the window stays up with the instructions.
         bool ocrReady = _engine is not null || IsOcrReady();
         if (_config.AutoStart && _config.IsCalibrated && !App.DebugMode && ocrReady)
-            WindowState = WindowState.Minimized;   // OnStateChanged hides to tray + shows the balloon once
+            WindowState = WindowState.Minimized;   // stays on the taskbar; OnStateChanged adds the tray icon
         if (!ocrReady) ShowOcrMissingMessage();
     }
 
@@ -220,6 +219,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         App.SetCalibrateChord(HotkeyBinding.ParseChord(_config.CalibrateHotkey, HotkeyBinding.DefaultCalibrate));
         App.SetRitualCalibrateChord(HotkeyBinding.ParseChord(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate));
         App.SetIconScanChord(HotkeyBinding.ParseChord(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan));
+        App.SetCraftChord(HotkeyBinding.ParseChord(_config.CraftHotkey, HotkeyBinding.DefaultCraft));
         UpdateRegionLabel();
         ThemePresets.Apply(ThemePresets.Resolve(_config.Theme));
         _loading = false;
@@ -632,21 +632,13 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             _ => "ScanWindowsMissing",
         });
 
-    // Minimize → hide the window and drop to the tray (scanning keeps running). Restore/Exit live on
-    // the tray icon. The X button is unaffected and still quits via Window_Closing.
+    // Minimize keeps the taskbar button (hiding the window made the app look like it had closed).
+    // The tray icon is shown as well, as a second way back and for tray notifications.
     private void OnStateChanged(object? sender, EventArgs e)
     {
         if (WindowState != WindowState.Minimized) return;
         EnsureTrayIcon();
         _trayIcon!.Visible = true;
-        Hide();   // remove the taskbar button; the tray icon is now the way back
-        if (!_trayBalloonShown)
-        {
-            _trayIcon.ShowBalloonTip(3000, "Poe Ancients Price Helper",
-                UiText.Get("Minimized"),
-                System.Windows.Forms.ToolTipIcon.Info);
-            _trayBalloonShown = true;
-        }
     }
 
     private void EnsureTrayIcon()
@@ -669,7 +661,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         _trayIcon.ContextMenuStrip = menu;
     }
 
-    private void RestoreFromTray()
+    internal void RestoreFromTray()
     {
         Show();
         WindowState = WindowState.Normal;
@@ -723,11 +715,107 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (MarketPage is null || ScannerPage is null) return;
-        bool market = sender == NavMarket;
-        MarketPage.Visibility = market ? Visibility.Visible : Visibility.Collapsed;
-        ScannerPage.Visibility = market ? Visibility.Collapsed : Visibility.Visible;
+        if (MarketPage is null || ScannerPage is null || CraftPage is null || ExpeditionPage is null) return;
+        MarketPage.Visibility = sender == NavMarket ? Visibility.Visible : Visibility.Collapsed;
+        ScannerPage.Visibility = sender == NavScanner ? Visibility.Visible : Visibility.Collapsed;
+        CraftPage.Visibility = sender == NavCraft ? Visibility.Visible : Visibility.Collapsed;
+        ExpeditionPage.Visibility = sender == NavExpedition ? Visibility.Visible : Visibility.Collapsed;
+        if (sender == NavCraft) { EnsureCraft(); CraftPage.SyncPlan(); }
+        if (sender == NavExpedition) EnsureExpedition();
     }
+
+    // ---- Expedition page -----------------------------------------------------------------------
+    private bool _expeditionReady;
+
+    private void EnsureExpedition()
+    {
+        if (_expeditionReady) { ExpeditionPage.OnShown(); return; }
+        _expeditionReady = true;
+        ExpeditionPage.Init(_config, EnsureCraft(), Crafting.ExpeditionData.Load(), () => _market?.Current);
+    }
+
+    // ---- Map crafting: Waystone / Precursor Tablet mod check -----------------------------------
+    private Crafting.CraftService? _craft;
+    private readonly System.Windows.Threading.DispatcherTimer _craftHideTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
+    private DateTime _craftHideAt = DateTime.MaxValue;
+    private System.Drawing.Point _craftCursor;
+    private bool _craftBusy;
+
+    private Crafting.CraftService EnsureCraft()
+    {
+        if (_craft is not null) return _craft;
+        _craft = new Crafting.CraftService(() => _market?.Current);
+        CraftPage.Init(_config, _craft);
+        return _craft;
+    }
+
+    private string CraftHotkeyLabel() =>
+        HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.CraftHotkey, HotkeyBinding.DefaultCraft));
+
+    // Hotkey: copy the hovered item from the game, evaluate it, and show the card next to the cursor.
+    // Pressing it again while the card is up closes it.
+    internal async void RunCraftCheck()
+    {
+        if (Crafting.CraftOverlayManager.IsShowing) { HideCraftCard(); return; }
+        if (_craftBusy) return;
+        if (!GameWindow.TryGet(out var gw) || !gw.IsForeground) return;   // only ever copy from the game
+        _craftBusy = true;
+        try
+        {
+            var craft = EnsureCraft();
+            GetCursorPos(out var pt);
+            _craftCursor = new System.Drawing.Point(pt.X, pt.Y);
+            var text = await Crafting.ItemCopier.CopyHoveredItemAsync(_config.CraftAdvancedCopy);
+            var item = Crafting.ItemText.Parse(text);
+            bool thai = App.ThaiUi;
+            if (item is null || !(item.IsWaystone || item.IsTablet))
+            {
+                string msg = item is null ? UiText.Get("CraftNoItem") : UiText.Format("CraftNotMap", item.BaseType);
+                ShowCraftCard(new Crafting.CraftCard(UiText.Get("NavCraft"), msg, "?", System.Drawing.Color.Gray, "", [],
+                    UiText.Get("CraftHowTo"), ""), TimeSpan.FromSeconds(4));
+                return;
+            }
+            var eval = craft.Evaluate(item, _config);
+            ShowCraftCard(craft.BuildCard(eval, thai, CraftHotkeyLabel()), TimeSpan.FromSeconds(Math.Clamp(_config.CraftCardSeconds, 3, 120)));
+            CraftPage.ShowEvaluation(text!, eval);
+            AppPaths.LogActivity($"craft check: {item.BaseType} T{item.Tier} {item.Rarity} mods={eval.Mods.Count} grade={eval.Grade}");
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogActivity($"craft check failed: {ex.GetType().Name}: {ex.Message}");
+        }
+        finally { _craftBusy = false; }
+    }
+
+    private void ShowCraftCard(Crafting.CraftCard card, TimeSpan life)
+    {
+        Crafting.CraftOverlayManager.Present(card, _craftCursor);
+        _craftHideAt = DateTime.Now + life;
+        if (!_craftHideTimer.IsEnabled)
+        {
+            _craftHideTimer.Tick -= CraftHideTick;
+            _craftHideTimer.Tick += CraftHideTick;
+            _craftHideTimer.Start();
+        }
+    }
+
+    private void HideCraftCard()
+    {
+        _craftHideTimer.Stop();
+        Crafting.CraftOverlayManager.HideNow();
+    }
+
+    // The card must never linger over gameplay: hide on timeout or when the game loses focus.
+    private void CraftHideTick(object? sender, EventArgs e)
+    {
+        if (!Crafting.CraftOverlayManager.IsShowing) { _craftHideTimer.Stop(); return; }
+        bool gameFront = GameWindow.TryGet(out var g) && g.IsForeground;
+        if (DateTime.Now >= _craftHideAt || !gameFront) HideCraftCard();
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct POINT { public int X, Y; }
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT p);
 
     private void RefreshHotkeyList()
     {
@@ -738,6 +826,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             new KeyValuePair<string, string>(K(_config.DebugHotkey, HotkeyBinding.DefaultDebug), UiText.Get("DebugKey")),
             new KeyValuePair<string, string>(K(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate), UiText.Get("RitualKey")),
             new KeyValuePair<string, string>(K(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan), UiText.Get("IconScanHint")),
+            new KeyValuePair<string, string>(K(_config.CraftHotkey, HotkeyBinding.DefaultCraft), UiText.Get("CraftKeyDesc")),
             new KeyValuePair<string, string>("Ctrl + F", UiText.Get("MkSearch")),
         };
     }

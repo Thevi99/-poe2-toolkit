@@ -42,6 +42,20 @@
     </Content>
   </ItemGroup>
 
+  <!-- Map crafting helper data (waystone / tablet mods, farming plans). CraftData.Load reads it from
+       AppContext.BaseDirectory\Crafting\; a copy in the data folder overrides it. -->
+  <ItemGroup>
+    <Content Include="Crafting\craft_data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Crafting\expedition_data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Crafting\expedition_data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <!-- Localized item-name maps (#29): non-English PoE 2 clients OCR localized names that never match
        the English-only poe.ninja price keys. NameTranslator loads these from AppContext.BaseDirectory\
        locales\; users can drop extra/overriding files in %LocalAppData%\PoeAncientsPriceHelper\locales\. -->

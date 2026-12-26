@@ -208,6 +208,19 @@
                         <DockPanel Style="{StaticResource S.Row}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock x:Name="CraftHotkeyLabel" Text="F9" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Button x:Name="RebindCraftButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindCraftButton_Click"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource CraftKey}" Style="{StaticResource S.Title}"/>
+                                <TextBlock Text="{DynamicResource CraftKeyDesc}" Style="{StaticResource S.Desc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource S.Sep}"/>
+                        <DockPanel Style="{StaticResource S.Row}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Style="{StaticResource Ds.Kbd}" VerticalAlignment="Center" Margin="0,0,10,0">
                                     <TextBlock x:Name="RitualHotkeyLabel" Text="F6" FontFamily="{StaticResource Ds.Mono}" FontSize="12.5" HorizontalAlignment="Center"/>
                                 </Border>
                                 <Button x:Name="RebindRitualButton" Content="{DynamicResource Rebind}" Style="{StaticResource S.Btn}" MinWidth="96" Click="RebindRitualButton_Click"/>

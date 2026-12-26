@@ -42,6 +42,7 @@ internal sealed class RumourRepository
     private readonly List<(string Skeleton, string Key)> _skeletons; // confusion-collapsed key → key
 
     public int Count => _byKey.Count;
+    public IEnumerable<RumourEntry> Entries => _byKey.Values;
 
     public RumourRepository(IEnumerable<RumourEntry> entries)
     {
