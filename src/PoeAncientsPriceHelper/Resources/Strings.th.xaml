@@ -282,4 +282,15 @@
     <sys:String x:Key="CampType_life">ชีวิต / สเตตัส</sys:String>
     <sys:String x:Key="CampType_ascendancy">Ascendancy</sys:String>
     <sys:String x:Key="CampType_other">อื่นๆ</sys:String>
+    <sys:String x:Key="CampQuestRewards">รางวัลจากเควสต์</sys:String>
+    <sys:String x:Key="CampFilterAll">ทั้งหมด</sys:String>
+    <sys:String x:Key="CampFilterMissing">ที่ขาด</sys:String>
+    <sys:String x:Key="CampFilterTodo">ยังไม่ได้</sys:String>
+    <sys:String x:Key="CampMissingCount">ขาด {0}</sys:String>
+    <sys:String x:Key="CampActMissing">ขาด {0}  ·  {1} / {2}</sys:String>
+    <sys:String x:Key="CampChoices">เลือกได้ {0} แบบ</sys:String>
+    <sys:String x:Key="CampPickChoice">เลือกว่าเอาอันไหนไป จะติ๊กว่าได้แล้วให้ด้วย</sys:String>
+    <sys:String x:Key="CampTickTip">ติ๊กเมื่อได้รางวัลนี้แล้ว</sys:String>
+    <sys:String x:Key="CampNothingMissing">ยังไม่มีอะไรขาด รางวัลจะนับว่าขาดเมื่อเลยมาแล้ว (อยู่ในองก์ก่อนหน้า หรือโซนที่เคยเข้าไปแล้ว)</sys:String>
+    <sys:String x:Key="CampAllDone">ติ๊กครบทุกรางวัลแล้ว</sys:String>
 </ResourceDictionary>

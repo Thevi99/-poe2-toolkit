@@ -30,10 +30,19 @@ internal sealed class CampaignEntry
     public double? Amount { get; set; }
     public bool Optional { get; set; }
     public bool Unverified { get; set; }
+    // For a reward that makes you pick one option (Venom Draught, Goddess of Justice, ...).
+    public List<CampaignChoice> Choices { get; set; } = [];
 
     public string AreaText(bool thai) => thai && AreaTh.Length > 0 ? AreaTh : Area;
     public string ActionText(bool thai) => thai && ActionTh.Length > 0 ? ActionTh : Action;
     public string RewardText(bool thai) => thai && RewardTh.Length > 0 ? RewardTh : Reward;
+}
+
+internal sealed class CampaignChoice
+{
+    public string Text { get; set; } = "";
+    public string Th { get; set; } = "";
+    public string Label(bool thai) => thai && Th.Length > 0 ? Th : Text;
 }
 
 internal sealed record CampaignTotal(string Type, double Done, double Total);
@@ -98,17 +107,40 @@ internal sealed class CampaignData
         Entries.Where(e => e.AreaIds.Any(a => SameArea(a, areaId)));
 
     // Rewards in zones the player has already been to but not ticked, oldest act first.
+    public int ActIndex(string? actId) => actId is null ? -1 : Acts.FindIndex(a => a.Id == actId);
+
+    // "Missing" = a reward the character has already gone past without taking: everything in an act
+    // before the current one, plus zones of the current act the log saw them enter. Optional
+    // alternatives never count. With no current zone known, only visited zones count.
+    public bool IsMissing(CampaignEntry e, string? currentAreaId, ICollection<string> visited, ICollection<string> done)
+    {
+        if (e.Optional || done.Contains(e.Id)) return false;
+        int cur = currentAreaId is null ? -1 : ActIndex(ActOf(currentAreaId)?.Id);
+        // After the campaign (maps, hideouts) every act counts as passed once the log has seen act 6.
+        if (cur < 0 && currentAreaId is not null && visited.Any(v => ActOf(v)?.Id == Acts.LastOrDefault()?.Id)) cur = Acts.Count;
+        if (ActIndex(e.Act) is var idx && idx >= 0 && idx < cur) return true;
+        return e.AreaIds.Any(a => visited.Any(v => SameArea(a, v)));
+    }
+
     public IEnumerable<CampaignEntry> Missed(ICollection<string> visited, ICollection<string> done) =>
         Entries.Where(e => !done.Contains(e.Id) && !e.Optional &&
                            e.AreaIds.Any(a => visited.Any(v => SameArea(a, v))));
 
-    public IEnumerable<CampaignTotal> Totals(ICollection<string> done) =>
+    public IEnumerable<CampaignTotal> Totals(ICollection<string> done, IDictionary<string, int>? choices = null) =>
         TypeOrder
-            .Select(t => (t, list: Entries.Where(e => e.Type == t).ToList()))
+            // Optional entries are alternatives (Trial of Chaos vs Sekhemas), so they don't add to the total.
+            .Select(t => (t, list: Entries.Where(e => e.Type == t && !e.Optional).ToList()))
             .Where(x => x.list.Count > 0)
             .Select(x => new CampaignTotal(x.t,
-                x.list.Where(e => done.Contains(e.Id)).Sum(e => e.Amount ?? 1),
-                x.list.Sum(e => e.Amount ?? 1)));
+                x.list.Where(e => done.Contains(e.Id)).Sum(e => DoneWeight(e, choices)),
+                x.list.Sum(Weight)));
+
+    // Points, Spirit and resistance % add up; life mixes flat and % so it counts rewards instead.
+    private static double Weight(CampaignEntry e) => e.Type is "life" or "other" ? 1 : e.Amount ?? 1;
+
+    // A tattoo counts toward resistances only when the resistance (option 0) was taken.
+    private static double DoneWeight(CampaignEntry e, IDictionary<string, int>? choices) =>
+        e.Type == "resist" && e.Choices.Count > 0 && choices is not null && choices.TryGetValue(e.Id, out var c) && c != 0 ? 0 : Weight(e);
 }
 
 // What to tell the player when they enter a zone.

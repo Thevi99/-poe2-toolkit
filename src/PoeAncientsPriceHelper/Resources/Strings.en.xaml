@@ -282,4 +282,15 @@
     <sys:String x:Key="CampType_life">Life / stats</sys:String>
     <sys:String x:Key="CampType_ascendancy">Ascendancy</sys:String>
     <sys:String x:Key="CampType_other">Other</sys:String>
+    <sys:String x:Key="CampQuestRewards">Quest rewards</sys:String>
+    <sys:String x:Key="CampFilterAll">All</sys:String>
+    <sys:String x:Key="CampFilterMissing">Missing</sys:String>
+    <sys:String x:Key="CampFilterTodo">Not taken</sys:String>
+    <sys:String x:Key="CampMissingCount">{0} missing</sys:String>
+    <sys:String x:Key="CampActMissing">{0} missing  ·  {1} / {2}</sys:String>
+    <sys:String x:Key="CampChoices">{0} choices</sys:String>
+    <sys:String x:Key="CampPickChoice">Pick the option you took; that also ticks the reward</sys:String>
+    <sys:String x:Key="CampTickTip">Tick once you have this reward</sys:String>
+    <sys:String x:Key="CampNothingMissing">Nothing missing so far. Rewards count as missing once you are past them (an earlier act, or a zone you already entered).</sys:String>
+    <sys:String x:Key="CampAllDone">Every reward is ticked.</sys:String>
 </ResourceDictionary>
