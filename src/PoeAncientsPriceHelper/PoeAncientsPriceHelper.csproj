@@ -51,7 +51,7 @@
     <Content Include="Crafting\expedition_data.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Crafting\expedition_data.json">
+    <Content Include="Campaign\campaign_data.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

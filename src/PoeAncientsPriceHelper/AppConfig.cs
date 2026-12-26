@@ -144,6 +144,13 @@ internal sealed class AppConfig
     public string ExpeditionGoal { get; set; } = "grand";
     public List<string> ExpeditionAvoidRunes { get; set; } = [];
 
+    // Campaign checklist: rewards the player ticked, zones the game log says they entered,
+    // whether to pop a reminder on zone change, and an optional Client.txt path (blank = auto).
+    public List<string> CampaignDone { get; set; } = [];
+    public List<string> CampaignVisited { get; set; } = [];
+    public bool CampaignReminders { get; set; } = true;
+    public string ClientLogPath { get; set; } = "";
+
     // The user-drawn ritual counter region, absolute physical screen px (mirrors RegionRect).
     public int RitualRegionX { get; set; }
     public int RitualRegionY { get; set; }

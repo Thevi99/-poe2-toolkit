@@ -260,4 +260,26 @@
     <sys:String x:Key="ExpRumoursTitle">Island Rumours</sys:String>
     <sys:String x:Key="ExpRumoursHint">Community rating (S+ best → F worst). The in-game helper shows the same rating beside the Uncharted Waters panel.</sys:String>
     <sys:String x:Key="ExpDataVersion">Expedition data for PoE 2 {0} (updated {1}). Put an edited expedition_data.json in the app data folder to override it.</sys:String>
+    <sys:String x:Key="NavCampaign">Campaign</sys:String>
+    <sys:String x:Key="NavCampaignHint">Quest passives, never miss one</sys:String>
+    <sys:String x:Key="CampIntro">Every permanent reward the campaign hands out: passive points from quests, weapon-set points, Spirit, resistances. The app reads the game's log file (Client.txt) to know which zone you are in, and pops a reminder at the top of the screen when a zone still has a reward you have not ticked. In a town it also lists rewards from zones you already passed. Tick a reward here once you have it.</sys:String>
+    <sys:String x:Key="CampReminders">Remind me in game</sys:String>
+    <sys:String x:Key="CampHideDone">Hide done</sys:String>
+    <sys:String x:Key="CampReset">New character</sys:String>
+    <sys:String x:Key="CampResetConfirm">Clear all ticks and visited zones for a new character?</sys:String>
+    <sys:String x:Key="CampWhere">You are in</sys:String>
+    <sys:String x:Key="CampWhereUnknown">No zone yet. Start the game or change zone once.</sys:String>
+    <sys:String x:Key="CampLevel">area level {0}</sys:String>
+    <sys:String x:Key="CampLogFound">Reading {0}</sys:String>
+    <sys:String x:Key="CampLogMissing">Game log not found. Start Path of Exile 2 and the app will find it.</sys:String>
+    <sys:String x:Key="CampTotals">Collected</sys:String>
+    <sys:String x:Key="CampEmpty">The campaign list is empty: campaign_data.json is missing.</sys:String>
+    <sys:String x:Key="CampDataVersion">Campaign data for PoE 2 {0} (updated {1}). Put an edited campaign_data.json in the app data folder to override it.</sys:String>
+    <sys:String x:Key="CampType_passive">Passive points</sys:String>
+    <sys:String x:Key="CampType_weaponset">Weapon-set points</sys:String>
+    <sys:String x:Key="CampType_spirit">Spirit</sys:String>
+    <sys:String x:Key="CampType_resist">Resistances</sys:String>
+    <sys:String x:Key="CampType_life">Life / stats</sys:String>
+    <sys:String x:Key="CampType_ascendancy">Ascendancy</sys:String>
+    <sys:String x:Key="CampType_other">Other</sys:String>
 </ResourceDictionary>

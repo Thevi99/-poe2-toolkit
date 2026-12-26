@@ -260,4 +260,26 @@
     <sys:String x:Key="ExpRumoursTitle">Island Rumours</sys:String>
     <sys:String x:Key="ExpRumoursHint">เกรดจากชีตชุมชน (S+ ดีสุด → F แย่สุด) ในเกมโปรแกรมจะโชว์เกรดเดียวกันข้างป้าย Uncharted Waters</sys:String>
     <sys:String x:Key="ExpDataVersion">ข้อมูล Expedition สำหรับ PoE 2 {0} (อัปเดต {1}) ถ้าจะแก้เอง วาง expedition_data.json ไว้ในโฟลเดอร์ข้อมูลของโปรแกรม</sys:String>
+    <sys:String x:Key="NavCampaign">แคมเปญ</sys:String>
+    <sys:String x:Key="NavCampaignHint">แต้ม passive จากเควสต์ ไม่ให้พลาด</sys:String>
+    <sys:String x:Key="CampIntro">รางวัลถาวรทั้งหมดในแคมเปญ ได้แก่ แต้ม passive จากเควสต์ แต้ม weapon set, Spirit และค่าต้านทาน โปรแกรมอ่านไฟล์ log ของเกม (Client.txt) เพื่อรู้ว่าคุณอยู่โซนไหน ถ้าโซนนั้นยังมีรางวัลที่ยังไม่ได้ติ๊ก จะขึ้นการ์ดเตือนที่ด้านบนจอ เมื่อเข้าเมือง จะบอกรางวัลจากโซนที่ผ่านมาแล้วแต่ยังไม่ได้ติ๊กด้วย ได้รางวัลแล้วให้มาติ๊กที่หน้านี้</sys:String>
+    <sys:String x:Key="CampReminders">เตือนในเกม</sys:String>
+    <sys:String x:Key="CampHideDone">ซ่อนที่ได้แล้ว</sys:String>
+    <sys:String x:Key="CampReset">เริ่มตัวละครใหม่</sys:String>
+    <sys:String x:Key="CampResetConfirm">ล้างติ๊กและโซนที่เคยไปทั้งหมด เพื่อเริ่มตัวละครใหม่ใช่ไหม</sys:String>
+    <sys:String x:Key="CampWhere">ตอนนี้อยู่ที่</sys:String>
+    <sys:String x:Key="CampWhereUnknown">ยังไม่รู้โซน เปิดเกมหรือเปลี่ยนโซนสักครั้ง</sys:String>
+    <sys:String x:Key="CampLevel">เลเวลโซน {0}</sys:String>
+    <sys:String x:Key="CampLogFound">อ่านจาก {0}</sys:String>
+    <sys:String x:Key="CampLogMissing">ยังหาไฟล์ log ของเกมไม่เจอ เปิด Path of Exile 2 แล้วโปรแกรมจะหาเอง</sys:String>
+    <sys:String x:Key="CampTotals">เก็บแล้ว</sys:String>
+    <sys:String x:Key="CampEmpty">ไม่มีรายการแคมเปญ เพราะหาไฟล์ campaign_data.json ไม่เจอ</sys:String>
+    <sys:String x:Key="CampDataVersion">ข้อมูลแคมเปญสำหรับ PoE 2 {0} (อัปเดต {1}) ถ้าจะแก้เอง วาง campaign_data.json ไว้ในโฟลเดอร์ข้อมูลของโปรแกรม</sys:String>
+    <sys:String x:Key="CampType_passive">แต้ม passive</sys:String>
+    <sys:String x:Key="CampType_weaponset">แต้ม weapon set</sys:String>
+    <sys:String x:Key="CampType_spirit">Spirit</sys:String>
+    <sys:String x:Key="CampType_resist">ค่าต้านทาน</sys:String>
+    <sys:String x:Key="CampType_life">ชีวิต / สเตตัส</sys:String>
+    <sys:String x:Key="CampType_ascendancy">Ascendancy</sys:String>
+    <sys:String x:Key="CampType_other">อื่นๆ</sys:String>
 </ResourceDictionary>

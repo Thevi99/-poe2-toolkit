@@ -44,7 +44,7 @@ internal sealed class CraftOverlayForm : Form
 
     protected override bool ShowWithoutActivation => true;
 
-    public void Present(CraftCard card, Point cursor, Rectangle screen)
+    public void Present(CraftCard card, Point cursor, Rectangle screen, bool topCenter = false)
     {
         if (IsDisposed) return;
         if (InvokeRequired) { BeginInvoke(() => Present(card, cursor, screen)); return; }
@@ -55,6 +55,8 @@ internal sealed class CraftOverlayForm : Form
         int x = cursor.X + (int)(24 * scale);
         if (x + w > screen.Right) x = cursor.X - w - (int)(24 * scale);
         int y = Math.Clamp(cursor.Y - h / 3, screen.Top + 8, Math.Max(screen.Top + 8, screen.Bottom - h - 8));
+        // Zone reminders sit near the top middle of the game, clear of the HUD and the cursor.
+        if (topCenter) { x = screen.Left + (screen.Width - w) / 2; y = screen.Top + (int)(screen.Height * 0.09); }
         _origin = new Point(Math.Max(screen.Left, x), y);
         _buffer?.Dispose();
         _buffer = new Bitmap(Math.Max(1, w), Math.Max(1, h), PixelFormat.Format32bppArgb);
@@ -94,8 +96,12 @@ internal sealed class CraftOverlayForm : Form
             w = Math.Max(w, tw);
             h += LineH(f) + (l.Header ? 6 * s : 1 * s);
         }
-        var next = g.MeasureString(card.NextStep, body, (int)(maxW - 40 * s));
-        h += 12 * s + next.Height + 14 * s;
+        if (card.NextStep.Length > 0)
+        {
+            var next = g.MeasureString(card.NextStep, body, (int)(maxW - 40 * s));
+            h += 12 * s + next.Height + 14 * s;
+        }
+        else h += 10 * s;
         if (card.Footer.Length > 0) h += LineH(small) + 4 * s;
         return new SizeF(Math.Min(Math.Max(w, 300 * s), maxW) + 4, h + 4);
     }
@@ -164,18 +170,21 @@ internal sealed class CraftOverlayForm : Form
             y += LineH(body) + 1 * s;
         }
 
-        // Next step box.
+        // Next step box (left out when the card has none).
         y += 8 * s;
-        var nextSize = g.MeasureString(card.NextStep, bodyBold, (int)(w - 2 * pad - 20 * s));
-        var box = new RectangleF(x - 4 * s, y, w - 2 * pad + 8 * s, nextSize.Height + 10 * s);
-        using (var npath = Rounded(box, 8 * s))
-        using (var nfill = new SolidBrush(Color.FromArgb(38, 124, 156, 255)))
-        using (var nb = new SolidBrush(Color.FromArgb(200, 214, 255)))
+        if (card.NextStep.Length > 0)
         {
-            g.FillPath(nfill, npath);
-            g.DrawString(card.NextStep, bodyBold, nb, new RectangleF(box.X + 8 * s, box.Y + 5 * s, box.Width - 16 * s, nextSize.Height + 2));
+            var nextSize = g.MeasureString(card.NextStep, bodyBold, (int)(w - 2 * pad - 20 * s));
+            var box = new RectangleF(x - 4 * s, y, w - 2 * pad + 8 * s, nextSize.Height + 10 * s);
+            using (var npath = Rounded(box, 8 * s))
+            using (var nfill = new SolidBrush(Color.FromArgb(38, 124, 156, 255)))
+            using (var nb = new SolidBrush(Color.FromArgb(200, 214, 255)))
+            {
+                g.FillPath(nfill, npath);
+                g.DrawString(card.NextStep, bodyBold, nb, new RectangleF(box.X + 8 * s, box.Y + 5 * s, box.Width - 16 * s, nextSize.Height + 2));
+            }
+            y = box.Bottom + 6 * s;
         }
-        y = box.Bottom + 6 * s;
         if (card.Footer.Length > 0) g.DrawString(card.Footer, small, dimBrush, x, y);
     }
 
@@ -259,11 +268,28 @@ internal static class CraftOverlayManager
     public static void Present(CraftCard card, Point cursor)
     {
         Ensure();
+        Interlocked.Increment(ref _generation);   // cancels a pending reminder auto-hide
         CraftOverlayForm? f;
         lock (Lock) f = _form;
         var screen = Screen.FromPoint(cursor).Bounds;
         IsShowing = true;
         try { f?.Present(card, cursor, screen); } catch (ObjectDisposedException) { } catch (InvalidOperationException) { }
+    }
+
+    private static int _generation;
+
+    // A card at the top middle of `screen` that hides itself after `hideAfter` unless something
+    // newer (another card, or an F9 check) has replaced it by then.
+    public static void PresentTop(CraftCard card, Rectangle screen, TimeSpan hideAfter)
+    {
+        Ensure();
+        CraftOverlayForm? f;
+        lock (Lock) f = _form;
+        int gen = Interlocked.Increment(ref _generation);
+        IsShowing = true;
+        try { f?.Present(card, new Point(screen.Left + screen.Width / 2, screen.Top), screen, topCenter: true); }
+        catch (ObjectDisposedException) { } catch (InvalidOperationException) { }
+        _ = Task.Delay(hideAfter).ContinueWith(_ => { if (Volatile.Read(ref _generation) == gen) HideNow(); });
     }
 
     public static void HideNow()

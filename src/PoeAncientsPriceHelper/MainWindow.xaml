@@ -4,6 +4,7 @@
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:mk="clr-namespace:PoeAncientsPriceHelper.Market"
         xmlns:cr="clr-namespace:PoeAncientsPriceHelper.Crafting"
+        xmlns:cp="clr-namespace:PoeAncientsPriceHelper.Campaign"
         Title="Poe Ancients Price Helper" Height="820" Width="1360" MinWidth="1080" MinHeight="660"
         Icon="app.ico"
         ExtendsContentIntoTitleBar="True"
@@ -122,6 +123,15 @@
                         </StackPanel>
                     </StackPanel>
                 </RadioButton>
+                <RadioButton x:Name="NavCampaign" Style="{StaticResource Ds.NavItem}" GroupName="Nav" Checked="Nav_Checked">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📜" FontSize="16" Width="26" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource NavCampaign}" FontWeight="SemiBold" FontSize="13.5"/>
+                            <TextBlock Text="{DynamicResource NavCampaignHint}" FontSize="11" Foreground="{StaticResource Ds.TextFaint}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </RadioButton>
 
                 <!-- compact live scanner status, visible from any page -->
                 <Border Style="{StaticResource Ds.Card}" Padding="12,10" Margin="0,18,0,0">
@@ -141,6 +151,7 @@
         <mk:MarketView x:Name="MarketPage" Grid.Row="1" Grid.Column="1"/>
         <cr:CraftView x:Name="CraftPage" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"/>
         <cr:ExpeditionView x:Name="ExpeditionPage" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"/>
+        <cp:CampaignView x:Name="CampaignPage" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"/>
 
         <ScrollViewer x:Name="ScannerPage" Grid.Row="1" Grid.Column="1" Visibility="Collapsed"
                       VerticalScrollBarVisibility="Auto">

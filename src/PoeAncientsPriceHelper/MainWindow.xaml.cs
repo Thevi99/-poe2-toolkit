@@ -91,6 +91,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         await StartupAsync();
         InitRumourHelper();
         InitRitualHelper();
+        InitCampaign();
         // With a calibrated region and the option enabled, drop straight to the tray, so the user just
         // opens the app and it runs. Skipped under --debug (keep the window and console visible for troubleshooting) and
         // when not calibrated (the user has to calibrate first, so the window must stay up for input).
@@ -260,7 +261,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var local = System.IO.Path.Combine(AppContext.BaseDirectory, "docs", App.ThaiUi ? "README.th.html" : "README.html");
         var target = System.IO.File.Exists(local)
             ? local
-            : "https://github.com/pedro-quiterio/PoeAncientsPriceHelper#readme";
+            : "https://github.com/Thevi99/-poe2-toolkit#readme";
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });
@@ -715,13 +716,34 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (MarketPage is null || ScannerPage is null || CraftPage is null || ExpeditionPage is null) return;
+        if (MarketPage is null || ScannerPage is null || CraftPage is null || ExpeditionPage is null || CampaignPage is null) return;
         MarketPage.Visibility = sender == NavMarket ? Visibility.Visible : Visibility.Collapsed;
         ScannerPage.Visibility = sender == NavScanner ? Visibility.Visible : Visibility.Collapsed;
         CraftPage.Visibility = sender == NavCraft ? Visibility.Visible : Visibility.Collapsed;
         ExpeditionPage.Visibility = sender == NavExpedition ? Visibility.Visible : Visibility.Collapsed;
+        CampaignPage.Visibility = sender == NavCampaign ? Visibility.Visible : Visibility.Collapsed;
         if (sender == NavCraft) { EnsureCraft(); CraftPage.SyncPlan(); }
         if (sender == NavExpedition) EnsureExpedition();
+        if (sender == NavCampaign) EnsureCampaign();
+    }
+
+    // ---- Campaign checklist ---------------------------------------------------------------------
+    // The service starts with the window (reminders work without opening the page); the page binds lazily.
+    private Campaign.CampaignService? _campaign;
+    private bool _campaignReady;
+
+    private void InitCampaign()
+    {
+        try { _campaign = new Campaign.CampaignService(_config, Campaign.CampaignData.Load()); }
+        catch (Exception ex) { AppPaths.LogActivity($"campaign: start failed {ex.Message}"); }
+    }
+
+    private void EnsureCampaign()
+    {
+        if (_campaign is null) return;
+        if (_campaignReady) { CampaignPage.OnShown(); return; }
+        _campaignReady = true;
+        CampaignPage.Init(_campaign, _config);
     }
 
     // ---- Expedition page -----------------------------------------------------------------------
@@ -940,6 +962,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         _ritualChime?.Dispose();
         _ritualCapture?.Dispose();
         _marketVm?.Dispose();
+        _campaign?.Dispose();
         _market?.Dispose();
         _repo?.Dispose();
         _icons?.Dispose();
