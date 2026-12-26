@@ -41,6 +41,7 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
         CalibrateHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.CalibrateHotkey, HotkeyBinding.DefaultCalibrate));
         RitualHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.RitualCalibrateHotkey, HotkeyBinding.DefaultRitualCalibrate));
         IconScanHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.IconScanHotkey, HotkeyBinding.DefaultIconScan));
+        CraftHotkeyLabel.Text = HotkeyBinding.Display(HotkeyBinding.ParseChord(_config.CraftHotkey, HotkeyBinding.DefaultCraft));
 
         ThemeBox.ItemsSource = ThemePresets.Names;
         ThemeBox.SelectedItem = ThemePresets.Resolve(_config.Theme);
@@ -381,6 +382,9 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
     private void RebindIconScanButton_Click(object sender, RoutedEventArgs e) =>
         BeginRebind(HotkeyBinding.Action.IconScan, RebindIconScanButton, IconScanHotkeyLabel);
 
+    private void RebindCraftButton_Click(object sender, RoutedEventArgs e) =>
+        BeginRebind(HotkeyBinding.Action.Craft, RebindCraftButton, CraftHotkeyLabel);
+
     private void BeginRebind(HotkeyBinding.Action action, Button button, TextBlock label)
     {
         _rebindAction = action;
@@ -414,6 +418,10 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
                         _config.IconScanHotkey = HotkeyBinding.ToStorage(chord);
                         App.SetIconScanChord(chord);
                         break;
+                    case HotkeyBinding.Action.Craft:
+                        _config.CraftHotkey = HotkeyBinding.ToStorage(chord);
+                        App.SetCraftChord(chord);
+                        break;
                 }
                 ConfigStore.Save(_config);
                 if (_rebindLabel is not null) _rebindLabel.Text = HotkeyBinding.Display(chord);
@@ -444,6 +452,7 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
         RebindCalibrateButton.IsEnabled = enabled;
         RebindRitualButton.IsEnabled = enabled;
         RebindIconScanButton.IsEnabled = enabled;
+        RebindCraftButton.IsEnabled = enabled;
     }
 
     // Sidebar: scroll the matching section header to the top of the content pane.

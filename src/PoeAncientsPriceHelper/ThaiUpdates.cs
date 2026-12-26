@@ -8,7 +8,7 @@ internal static class ThaiUpdates
 {
     internal const string PackageId = "PoeAncientsPriceHelper.Thai";
     private const string Channel = "win-th-x64";
-    private const string Repository = "https://github.com/zixsorus/PoeAncientsPriceHelper";
+    private const string Repository = "https://github.com/Thevi99/-poe2-toolkit";
 
     internal static string VersionLabel(string? build)
     {

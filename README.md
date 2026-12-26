@@ -7,6 +7,9 @@
 - 🔎 **F7 เช็คราคาทุกช่อง** ใน Ritual / กระเป๋า / stash ด้วยการจำไอคอน (พอร์ตจาก [poe-price-check](https://github.com/nokranger/poe-price-check), MIT)
 - ⛵ **Rumour เดินเรือ** อ่านป้าย Island Rumours แล้วแนะนำว่าควรไปจุดไหนคุ้มสุด (ใช้เกรดจากชีตชุมชน)
 - 🎨 UI ใหม่ทั้งหน้าหลักและหน้า Settings
+- 🗺 **F9 เช็คแมพ / Tablet** ชี้เมาส์ที่ Waystone หรือ Precursor Tablet แล้วกด F9 บอกว่าม็อดไหนดี ม็อดไหนอันตราย ควรคราฟต่อยังไง ตั้งชุดม็อดต้องห้ามเองได้
+- ⛏ **หน้า Expedition** เลือกเป้าหมาย (Grand Expedition / ลง Tablet ในแมพ / Olroth) แล้วบอกการตั้ง Waystone, Tablet, Atlas, การเลือกรูนที่ Remnant และราคาของ Expedition สด
+- 📜 **หน้าแคมเปญ** รายการแต้ม passive, Spirit, ค่าต้านทานจากเควสต์ (1.0) โปรแกรมอ่าน log ของเกมแล้วเด้งเตือนเมื่อเข้าโซนที่ยังมีรางวัลค้าง
 
 License: ดู [LICENSE](LICENSE) (MIT ครอบคลุมเฉพาะส่วนที่เพิ่มใน repo นี้)
 
@@ -16,7 +19,7 @@ License: ดู [LICENSE](LICENSE) (MIT ครอบคลุมเฉพาะ�
 
 ดูราคาไอเทมใน **Path of Exile 2** ได้ขณะเปิดแผงแลกของ Verisium Remnant โปรแกรมอ่านข้อความจากภาพในกรอบที่คุณเลือก (OCR) เทียบกับราคาของลีกจาก [poe.ninja](https://poe.ninja/poe2) แล้วแสดงราคาข้างแต่ละแถว คุณคลิกผ่านป้ายราคาเพื่อเล่นเกมต่อได้เลย
 
-**[ดาวน์โหลดรุ่นล่าสุดสำหรับ Windows x64](https://github.com/zixsorus/PoeAncientsPriceHelper/releases/latest)** · [แจ้งปัญหาหรือเสนอฟีเจอร์](https://github.com/zixsorus/PoeAncientsPriceHelper/issues) · [ร่วมพัฒนา](#contribute) · [README ต้นฉบับภาษาอังกฤษ](https://github.com/pedro-quiterio/PoeAncientsPriceHelper/blob/9c04f825ec7eaaa2dbdd191c599e3f734dea5049/README.md)
+**[ดาวน์โหลดรุ่นล่าสุดสำหรับ Windows x64](https://github.com/Thevi99/-poe2-toolkit/releases/latest)** · [แจ้งปัญหาหรือเสนอฟีเจอร์](https://github.com/Thevi99/-poe2-toolkit/issues) · [ร่วมพัฒนา](#contribute) · [README ต้นฉบับภาษาอังกฤษ](https://github.com/pedro-quiterio/PoeAncientsPriceHelper/blob/9c04f825ec7eaaa2dbdd191c599e3f734dea5049/README.md)
 
 รุ่นภาษาไทยดูแลโดย [zixsorus](https://github.com/zixsorus/PoeAncientsPriceHelper) พัฒนาต่อจาก [โครงการของ pedro-quiterio](https://github.com/pedro-quiterio/PoeAncientsPriceHelper) เพิ่มเมนูไทย ตัวอ่านชื่อไอเทมไทยและอังกฤษในแผงเดียวกัน และช่องอัปเดตแยกสำหรับรุ่นไทย
 
@@ -30,13 +33,13 @@ License: ดู [LICENSE](LICENSE) (MIT ครอบคลุมเฉพาะ�
 - **พักขณะตีกรอบ** เมื่อยืนยันกรอบใหม่ ป้ายราคาจะย้ายตามทันที ตามค่าเริ่มต้นโปรแกรมจะพักเมื่อย่อเกมหรือสลับหน้าต่าง และสแกนต่อเมื่อกลับเข้าเกม
 - ดูสาเหตุที่โปรแกรมพักการสแกนได้ในไฟล์ `activity.log` และดูคำแนะนำเมื่อตัวอ่าน OCR ไม่พร้อมใช้งาน
 
-[ดูการเปลี่ยนแปลงในรุ่นก่อนหน้า](https://github.com/zixsorus/PoeAncientsPriceHelper/releases/tag/v3.17.0-th.2)
+[ดูการเปลี่ยนแปลงในรุ่นก่อนหน้า](https://github.com/Thevi99/-poe2-toolkit/releases/tag/v3.17.0-th.2)
 
 ## ติดตั้ง
 
 ใช้ Windows 10 รุ่น 2004 ขึ้นไป หรือ Windows 11 แบบ x64 ทั้งสองชุดมี .NET และโมเดลอ่านภาษาไทยกับอังกฤษมาให้แล้ว หากเปิดรุ่นเก่าอยู่ ให้คลิกขวาที่ไอคอนในถาดระบบแล้วเลือก **ออกจากโปรแกรม** ก่อน
 
-เลือกไฟล์ **เพียงหนึ่งแบบ** จากส่วน **Assets** ใน [หน้าดาวน์โหลด](https://github.com/zixsorus/PoeAncientsPriceHelper/releases/latest)
+เลือกไฟล์ **เพียงหนึ่งแบบ** จากส่วน **Assets** ใน [หน้าดาวน์โหลด](https://github.com/Thevi99/-poe2-toolkit/releases/latest)
 
 | เลือกแบบไหน | ไฟล์และวิธีเปิด |
 | --- | --- |
@@ -107,7 +110,7 @@ License: ดู [LICENSE](LICENSE) (MIT ครอบคลุมเฉพาะ�
 
 ## อัปเดตโปรแกรม
 
-ทั้ง Setup และ Portable ที่แพ็กด้วย [Velopack](https://velopack.io/) ตรวจรุ่นใหม่จาก [GitHub Releases ของรุ่นไทย](https://github.com/zixsorus/PoeAncientsPriceHelper/releases) เมื่อเปิดโปรแกรมและทุก 30 นาที ระบบดาวน์โหลดแพ็กเกจที่ใหม่กว่าในช่อง `win-th-x64` ไว้เบื้องหลัง ช่องนี้รับรุ่นไทยที่เผยแพร่เป็น Pre-release ด้วย
+ทั้ง Setup และ Portable ที่แพ็กด้วย [Velopack](https://velopack.io/) ตรวจรุ่นใหม่จาก [GitHub Releases ของ poe2-toolkit](https://github.com/Thevi99/-poe2-toolkit/releases) เมื่อเปิดโปรแกรมและทุก 30 นาที ระบบดาวน์โหลดแพ็กเกจที่ใหม่กว่าในช่อง `win-th-x64` ไว้เบื้องหลัง ช่องนี้รับรุ่นไทยที่เผยแพร่เป็น Pre-release ด้วย
 
 - **อัปเดตทันที** คลิกข้อความอัปเดตที่หน้าหลักเมื่อดาวน์โหลดเสร็จ โปรแกรมจะติดตั้งแล้วเปิดใหม่
 - **อัปเดตหลังเล่นเสร็จ** เลือก **ออกจากโปรแกรม** ที่ถาดระบบเพื่อให้ติดตั้งตอนปิด การย่อหน้าต่างยังทำให้โปรแกรมทำงานต่อ
@@ -159,7 +162,7 @@ Select-String -Path .\SHA256SUMS.txt -SimpleMatch $file
 
 ## ร่วมพัฒนากับชุมชนไทย
 
-**ช่วยทดสอบได้โดยไม่ต้องเขียนโค้ด** เมื่อเจอรายการที่อ่านผิด ให้ [เปิด Issue ในคลังรุ่นไทย](https://github.com/zixsorus/PoeAncientsPriceHelper/issues/new) พร้อมภาพที่ตัดให้เห็นเฉพาะแผง ปิดบังชื่อผู้เล่นและข้อความแชตก่อนแนบ คัดลอกแบบฟอร์มนี้ไปใช้ได้เลย
+**ช่วยทดสอบได้โดยไม่ต้องเขียนโค้ด** เมื่อเจอรายการที่อ่านผิด ให้ [เปิด Issue](https://github.com/Thevi99/-poe2-toolkit/issues/new) พร้อมภาพที่ตัดให้เห็นเฉพาะแผง ปิดบังชื่อผู้เล่นและข้อความแชตก่อนแนบ คัดลอกแบบฟอร์มนี้ไปใช้ได้เลย
 
 ```text
 รุ่นโปรแกรมและวิธีติดตั้ง (Setup หรือ Portable)
@@ -173,7 +176,7 @@ Select-String -Path .\SHA256SUMS.txt -SimpleMatch $file
 
 **ช่วยแก้ชื่อหรือคำแปล** เทียบ [ตารางชื่อไอเทม](docs/thai-items.csv) กับข้อความในเกม แก้ชื่อใน [th.json](src/PoeAncientsPriceHelper/locales/th.json) โดยคงคีย์อังกฤษไว้ ส่วนคำแปลเมนูอยู่ใน [Strings.th.xaml](src/PoeAncientsPriceHelper/Resources/Strings.th.xaml)
 
-**ส่งโค้ด** อ่าน [แนวทางการมีส่วนร่วม](CONTRIBUTING.md) แล้วสร้างสาขางานจาก `feature/thai` เมื่อทดสอบแล้ว เปิด [Pull Request](https://github.com/zixsorus/PoeAncientsPriceHelper/compare) โดยเลือกคลังปลายทาง **`zixsorus/PoeAncientsPriceHelper`** และสาขา **`feature/thai`** ระบุสิ่งที่แก้และวิธีทดสอบ ส่งเฉพาะซอร์สโค้ด เอกสาร หรือข้อมูลที่เกี่ยวข้อง เก็บไฟล์ EXE, DLL และชุดติดตั้งไว้นอก PR ส่วน `main` ใช้ติดตามต้นฉบับ
+**ส่งโค้ด** อ่าน [แนวทางการมีส่วนร่วม](CONTRIBUTING.md) แล้วสร้างสาขางานจาก `main` เมื่อทดสอบแล้ว เปิด [Pull Request](https://github.com/Thevi99/-poe2-toolkit/compare) ไปที่คลัง **`Thevi99/-poe2-toolkit`** สาขา **`main`** ระบุสิ่งที่แก้และวิธีทดสอบ ส่งเฉพาะซอร์สโค้ด เอกสาร หรือข้อมูลที่เกี่ยวข้อง เก็บไฟล์ EXE, DLL และชุดติดตั้งไว้นอก PR
 
 <a id="build"></a>
 

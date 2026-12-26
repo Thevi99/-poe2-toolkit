@@ -1,0 +1,2331 @@
+{
+  "gameVersion": "1.0.1",
+  "updated": "2026-12-26",
+  "sources": [
+    "https://poe2db.tw/us/Waystones (Version 1.0.1)",
+    "https://poe2db.tw/us/Tablet + per-tablet pages",
+    "https://www.poe2wiki.net/wiki/Waystone",
+    "https://conquestcapped.com/guides/path-of-exile-2/waystone-crafting/",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/",
+    "https://www.aoeah.com/news/4989--poe-2-10-expedition-farm-guide-island-rumors-tablets-biomes-maps--atlas"
+  ],
+  "rules": {
+    "maxPrefixes": 3,
+    "maxSuffixes": 3,
+    "maxMagicMods": 2,
+    "alchemyFromTier": 6,
+    "exaltFromTier": 14,
+    "exaltTargetMods": 5,
+    "notes": [
+      "1.0: every waystone mod adds a FIXED bonus (Rarity / Pack Size / Monster Rarity / Monster Effectiveness + Waystone Drop Chance); Divine Orbs don't change it.",
+      "1.0: revives = 6 − mods (max 5). Tablet slots: 0–2 mods = 1, 3–5 = 2, 6+ = 3.",
+      "1.0: Omens of Chaotic Rarity/Quantity/Monsters/Effectiveness no longer drop."
+    ]
+  },
+  "mods": [
+    {
+      "id": "w_extra_fire",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters deal #% of Damage as Extra Fire",
+      "danger": 1,
+      "tags": [
+        "bonus_effectiveness",
+        "elemental"
+      ],
+      "note": "+16% Monster Effectiveness",
+      "th": "มอนตีเพิ่มเป็นธาตุไฟ ต้องมีค่าต้านไฟพอ"
+    },
+    {
+      "id": "w_extra_cold",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters deal #% of Damage as Extra Cold",
+      "danger": 1,
+      "tags": [
+        "bonus_rarity",
+        "elemental"
+      ],
+      "note": "+14% Item Rarity",
+      "th": "มอนตีเพิ่มเป็นธาตุน้ำแข็ง ระวังโดน freeze/chill"
+    },
+    {
+      "id": "w_extra_lightning",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters deal #% of Damage as Extra Lightning",
+      "danger": 1,
+      "tags": [
+        "bonus_pack",
+        "elemental"
+      ],
+      "note": "+8% Pack Size",
+      "th": "มอนตีเพิ่มเป็นธาตุสายฟ้า ระวัง shock"
+    },
+    {
+      "id": "w_extra_chaos",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters deal #% of Damage as Extra Chaos",
+      "danger": 1,
+      "tags": [
+        "bonus_rarity",
+        "chaos"
+      ],
+      "note": "+15% Item Rarity",
+      "th": "มอนตีเพิ่มเป็น chaos อันตรายถ้าค่าต้าน chaos ต่ำ"
+    },
+    {
+      "id": "w_monster_damage",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "#% increased Monster Damage",
+      "danger": 1,
+      "tags": [
+        "bonus_monster_rarity"
+      ],
+      "note": "+25% Magic & Rare Monsters",
+      "th": "มอนแรงขึ้นทุกตัว"
+    },
+    {
+      "id": "w_speed",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% increased Attack, Cast and Movement Speed",
+      "danger": 2,
+      "tags": [
+        "bonus_pack",
+        "speed"
+      ],
+      "note": "+9% Pack Size (top tier only)",
+      "th": "มอนเร็วขึ้นทั้งตีและวิ่ง อันตรายมากสำหรับบิลด์ตัวบาง"
+    },
+    {
+      "id": "w_crit",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% increased Critical Hit Chance",
+      "continuation": [
+        "Monsters have #% Critical Damage Bonus"
+      ],
+      "danger": 2,
+      "tags": [
+        "bonus_pack",
+        "crit"
+      ],
+      "note": "+9% Pack Size",
+      "th": "มอนติดคริแรง เสี่ยงโดนตายทีเดียว"
+    },
+    {
+      "id": "w_more_life",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "#% more Monster Life",
+      "danger": 0,
+      "tags": [
+        "bonus_monster_rarity",
+        "tanky"
+      ],
+      "note": "+23% Magic & Rare Monsters",
+      "th": "มอนเลือดเยอะขึ้น เคลียร์ช้าลง"
+    },
+    {
+      "id": "w_poison",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% chance to Poison on Hit",
+      "danger": 1,
+      "tags": [
+        "bonus_pack",
+        "ailment"
+      ],
+      "note": "+7% Pack Size",
+      "th": "มอนตีติดพิษ"
+    },
+    {
+      "id": "w_bleed",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% chance to inflict Bleeding on Hit",
+      "danger": 1,
+      "tags": [
+        "bonus_effectiveness",
+        "ailment"
+      ],
+      "note": "+13% Monster Effectiveness",
+      "th": "มอนตีติดเลือดไหล"
+    },
+    {
+      "id": "w_armour_break",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters Break Armour equal to #% of Physical Damage dealt",
+      "danger": 0,
+      "tags": [
+        "bonus_monster_rarity",
+        "build_armour"
+      ],
+      "note": "+19% Magic & Rare Monsters",
+      "th": "มอนทำลาย Armour มีผลกับบิลด์ใส่ Armour"
+    },
+    {
+      "id": "w_accuracy",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% increased Accuracy Rating",
+      "danger": 0,
+      "tags": [
+        "bonus_pack",
+        "build_evasion"
+      ],
+      "note": "+7% Pack Size",
+      "th": "มอนตีแม่นขึ้น มีผลกับบิลด์ Evasion"
+    },
+    {
+      "id": "w_stun",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters have #% increased Stun Buildup",
+      "danger": 0,
+      "tags": [
+        "bonus_effectiveness"
+      ],
+      "note": "+13% Monster Effectiveness",
+      "th": "มอนทำให้เราสตันง่ายขึ้น"
+    },
+    {
+      "id": "w_projectiles",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monsters fire # additional Projectiles",
+      "danger": 2,
+      "tags": [
+        "bonus_pack"
+      ],
+      "note": "+9% Pack Size",
+      "th": "มอนยิงกระสุนเพิ่ม 2–3 ลูก อันตรายมาก"
+    },
+    {
+      "id": "w_penetration",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Monster Damage Penetrates #% Elemental Resistances",
+      "danger": 2,
+      "tags": [
+        "bonus_rarity",
+        "elemental"
+      ],
+      "note": "+16% Item Rarity",
+      "th": "ดาเมจมอนเจาะค่าต้านธาตุ เหมือนค่าต้านลดลงมาก"
+    },
+    {
+      "id": "w_monster_res",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "#% Monster Elemental Resistances",
+      "danger": 0,
+      "tags": [
+        "bonus_rarity",
+        "build_elemental"
+      ],
+      "note": "+14% Item Rarity",
+      "th": "มอนต้านธาตุเพิ่ม บิลด์ดาเมจธาตุตีเบาลง"
+    },
+    {
+      "id": "w_armoured",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters are Armoured",
+      "danger": 0,
+      "tags": [
+        "bonus_monster_rarity",
+        "build_physical"
+      ],
+      "note": "+18% Magic & Rare Monsters",
+      "th": "มอนมี Armour บิลด์กายภาพตีเบาลง"
+    },
+    {
+      "id": "w_evasive",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters are Evasive",
+      "danger": 0,
+      "tags": [
+        "bonus_pack",
+        "build_attack"
+      ],
+      "note": "+6% Pack Size",
+      "th": "มอนหลบเก่ง บิลด์โจมตีตีพลาดบ่อย"
+    },
+    {
+      "id": "w_energy_shield",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters gain #% of maximum Life as Extra maximum Energy Shield",
+      "danger": 0,
+      "tags": [
+        "bonus_rarity",
+        "tanky"
+      ],
+      "note": "+13% Item Rarity",
+      "th": "มอนมีโล่ ES เพิ่ม"
+    },
+    {
+      "id": "w_thresholds",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters have #% increased Ailment Threshold",
+      "continuation": [
+        "Monsters have #% increased Stun Threshold"
+      ],
+      "danger": 0,
+      "tags": [
+        "bonus_effectiveness",
+        "build_ailment"
+      ],
+      "note": "+13% Monster Effectiveness",
+      "th": "มอนติดสถานะ/สตันยากขึ้น"
+    },
+    {
+      "id": "w_ailment_application",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monster have #% increased Elemental Ailment Application",
+      "aliases": [
+        "Monsters have #% increased Elemental Ailment Application"
+      ],
+      "danger": 1,
+      "tags": [
+        "bonus_rarity",
+        "ailment"
+      ],
+      "note": "+11% Item Rarity",
+      "th": "มอนทำให้เราติด freeze/shock/ignite ง่ายขึ้น"
+    },
+    {
+      "id": "w_giants",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters have #% increased Area of Effect",
+      "danger": 1,
+      "tags": [],
+      "note": "Waystone drop chance only",
+      "th": "สกิลมอนกว้างขึ้น 50% หลบยาก"
+    },
+    {
+      "id": "w_enfeeble",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players are periodically Cursed with Enfeeble",
+      "danger": 1,
+      "tags": [
+        "bonus_effectiveness",
+        "curse"
+      ],
+      "note": "+16% Monster Effectiveness",
+      "th": "เราโดนคำสาป Enfeeble เป็นระยะ ตีเบาลง"
+    },
+    {
+      "id": "w_temporal_chains",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players are periodically Cursed with Temporal Chains",
+      "danger": 2,
+      "tags": [
+        "bonus_pack",
+        "curse"
+      ],
+      "note": "+8% Pack Size",
+      "th": "เราโดนคำสาปช้า (Temporal Chains) เป็นระยะ อันตราย"
+    },
+    {
+      "id": "w_elemental_weakness",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players are periodically Cursed with Elemental Weakness",
+      "danger": 2,
+      "tags": [
+        "bonus_rarity",
+        "curse",
+        "elemental"
+      ],
+      "note": "+13% Item Rarity",
+      "th": "เราโดนคำสาปลดค่าต้านธาตุเป็นระยะ อันตราย"
+    },
+    {
+      "id": "w_ignited_ground",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Area has patches of Ignited Ground",
+      "danger": 1,
+      "tags": [
+        "bonus_effectiveness",
+        "ground"
+      ],
+      "note": "+15% Monster Effectiveness",
+      "th": "มีพื้นไฟลุกทั่วแมพ"
+    },
+    {
+      "id": "w_chilled_ground",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Area has patches of Chilled Ground",
+      "danger": 1,
+      "tags": [
+        "bonus_rarity",
+        "ground"
+      ],
+      "note": "+12% Item Rarity",
+      "th": "มีพื้นน้ำแข็งทำให้ช้าทั่วแมพ"
+    },
+    {
+      "id": "w_shocked_ground",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Area has patches of Shocked Ground",
+      "danger": 1,
+      "tags": [
+        "bonus_pack",
+        "ground"
+      ],
+      "note": "+7% Pack Size",
+      "th": "มีพื้นช็อตทั่วแมพ"
+    },
+    {
+      "id": "w_max_res",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "#% maximum Player Resistances",
+      "danger": 3,
+      "tags": [
+        "bonus_pack",
+        "elemental"
+      ],
+      "note": "+10% Pack Size",
+      "th": "ค่าต้านสูงสุดของเราลด 3–8% บิลด์ค่าต้านไม่ล้นห้ามลง"
+    },
+    {
+      "id": "w_flask_charges",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players gain #% reduced Flask Charges",
+      "danger": 3,
+      "tags": [
+        "bonus_pack",
+        "flask"
+      ],
+      "note": "+7% Pack Size",
+      "th": "ได้ชาร์จขวดยาน้อยลง บิลด์พึ่งขวดยาห้ามลง"
+    },
+    {
+      "id": "w_less_recovery",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players have #% less Recovery Rate of Life and Energy Shield",
+      "danger": 3,
+      "tags": [
+        "bonus_rarity",
+        "recovery"
+      ],
+      "note": "+15% Item Rarity",
+      "th": "ฟื้นเลือด/ES ช้าลงมาก (regen, leech, ขวดยา) บิลด์ส่วนใหญ่ห้ามลง"
+    },
+    {
+      "id": "w_cooldown",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players have #% less Cooldown Recovery Rate",
+      "danger": 0,
+      "tags": [
+        "bonus_rarity",
+        "build_cooldown"
+      ],
+      "note": "+12% Item Rarity",
+      "th": "สกิลคูลดาวน์นานขึ้น"
+    },
+    {
+      "id": "w_crit_reduction",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters take #% reduced Extra Damage from Critical Hits",
+      "danger": 0,
+      "tags": [
+        "bonus_monster_rarity",
+        "build_crit"
+      ],
+      "note": "+18% Magic & Rare Monsters",
+      "th": "มอนโดนคริเบาลง บิลด์คริตีเบาลง"
+    },
+    {
+      "id": "w_curse_effect",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "#% less effect of Curses on Monsters",
+      "danger": 0,
+      "tags": [
+        "bonus_rarity",
+        "build_curse"
+      ],
+      "note": "+10% Item Rarity",
+      "th": "คำสาปของเราใส่มอนได้ผลน้อยลง"
+    },
+    {
+      "id": "w_nemeses",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Rare Monsters have # additional Modifiers",
+      "danger": 1,
+      "tags": [
+        "legacy"
+      ],
+      "note": "Legacy (can't roll in 1.0)",
+      "th": "ม็อดเก่า: มอนแรร์มีม็อดเพิ่ม"
+    },
+    {
+      "id": "d_abyss_xp",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abyssal Monsters grant #% increased Experience",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: มอน Abyss ให้ EXP เพิ่ม"
+    },
+    {
+      "id": "d_abyss_more",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Area contains # additional Abysses",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated, +25 rarity",
+      "th": "ม็อด Desecrated: Abyss เพิ่ม 2–3 จุด"
+    },
+    {
+      "id": "d_abyss_monsters",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abysses spawn #% increased Monsters",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: Abyss มีมอนเพิ่ม"
+    },
+    {
+      "id": "d_abyss_overrun",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "# additional Rare Monsters are spawned from Abysses",
+      "continuation": [
+        "Area is overrun by the Abyssal",
+        "Area contains # additional Abysses"
+      ],
+      "danger": 1,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: แมพเต็มไปด้วย Abyss และมอนแรร์"
+    },
+    {
+      "id": "d_abyss_boss",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abysses lead to an Abyssal Boss",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: Abyss พาไปบอส"
+    },
+    {
+      "id": "d_incubator",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Area contains # additional Incubator Queens",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: Incubator Queen เพิ่ม"
+    },
+    {
+      "id": "d_abyss_magic",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abyss Pits have #% chance to spawn all Monsters as at least Magic",
+      "continuation": [
+        "Abyss Cracks have #% chance to spawn all Monsters as at least Magic"
+      ],
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: มอนจาก Abyss เป็นเมจิกขึ้นไป"
+    },
+    {
+      "id": "d_abyss_depths",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abysses lead to an Abyssal Depths",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: Abyss พาไป Abyssal Depths"
+    },
+    {
+      "id": "d_abyss_escalate",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abyssal Monsters have increased Difficulty and Reward for each closed Pit",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: ปิด Pit ยิ่งมาก มอนยิ่งยากและดรอปดี"
+    },
+    {
+      "id": "d_abyss_rewards",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Abyss Pits in Area always have Rewards",
+      "danger": 0,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: Abyss Pit มีรางวัลทุกครั้ง"
+    },
+    {
+      "id": "d_rare_abyssal_mod",
+      "item": "waystone",
+      "affix": "prefix",
+      "text": "Natural Rare Monsters in Area have # extra Abyssal Modifiers",
+      "danger": 1,
+      "tags": [
+        "desecrated",
+        "abyss"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: มอนแรร์มีม็อด Abyss เพิ่ม"
+    },
+    {
+      "id": "d_consumption",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Natural Rare Monsters in Area Eat the Souls of slain Monsters in their Presence",
+      "continuation": [
+        "Players steal the Eaten Souls of Slain Rare Monsters in Area"
+      ],
+      "danger": 1,
+      "tags": [
+        "desecrated"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: มอนแรร์กินวิญญาณแล้วเก่งขึ้น"
+    },
+    {
+      "id": "d_cycling",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players and their Minions deal no damage for # out of every # seconds",
+      "danger": 3,
+      "tags": [
+        "desecrated"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: เราตีไม่เข้า 3 วินาทีทุก 10 วินาที อันตรายมาก"
+    },
+    {
+      "id": "d_deceleration",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players have #% less Movement and Skill Speed for each time they've used a Skill Recently",
+      "danger": 2,
+      "tags": [
+        "desecrated"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: ยิ่งกดสกิลถี่ยิ่งช้าลง"
+    },
+    {
+      "id": "d_grasping",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Monsters inflict # Grasping Vines on Hit",
+      "danger": 1,
+      "tags": [
+        "desecrated"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: มอนตีแล้วโดนเถาวัลย์รัด"
+    },
+    {
+      "id": "d_retribution",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Players are Marked for Death for # seconds after killing a Rare or Unique monster",
+      "danger": 2,
+      "tags": [
+        "desecrated"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: ฆ่าแรร์/ยูนีคแล้วโดน Marked for Death"
+    },
+    {
+      "id": "d_siphoning",
+      "item": "waystone",
+      "affix": "suffix",
+      "text": "Area has patches of Mana Siphoning Ground",
+      "danger": 1,
+      "tags": [
+        "desecrated",
+        "build_mana"
+      ],
+      "note": "Desecrated",
+      "th": "ม็อด Desecrated: พื้นดูดมานา บิลด์ใช้มานาเยอะระวัง"
+    },
+    {
+      "id": "t_effectiveness",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Monsters have #% increased Effectiveness",
+      "danger": 0,
+      "tags": [
+        "t_effectiveness",
+        "t_juice"
+      ],
+      "note": "Challenger's",
+      "th": "Challenger's: มอนเก่งขึ้น ดรอปเยอะขึ้น",
+      "range": [
+        10,
+        15
+      ]
+    },
+    {
+      "id": "t_rarity",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "#% increased Rarity of Items found in Map",
+      "danger": 0,
+      "tags": [
+        "t_rarity",
+        "t_juice"
+      ],
+      "note": "Collector's",
+      "th": "Collector's: Rarity ไอเทมเพิ่ม",
+      "range": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "t_pack_size",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "#% increased Pack Size in Map",
+      "danger": 0,
+      "tags": [
+        "t_pack",
+        "t_juice"
+      ],
+      "note": "Breeding",
+      "th": "Breeding: ฝูงมอนใหญ่ขึ้น",
+      "range": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "t_magic_monsters",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map has #% increased Magic Monsters",
+      "danger": 0,
+      "tags": [
+        "t_monster_rarity"
+      ],
+      "note": "Teeming",
+      "th": "Teeming: มอนเมจิกเพิ่ม",
+      "range": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": "t_rare_monsters",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map has #% increased number of Rare Monsters",
+      "danger": 0,
+      "tags": [
+        "t_monster_rarity",
+        "t_juice"
+      ],
+      "note": "Brimming",
+      "th": "Brimming: มอนแรร์เพิ่ม",
+      "range": [
+        25,
+        35
+      ]
+    },
+    {
+      "id": "t_monster_rarity",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map has #% increased Monster Rarity",
+      "danger": 0,
+      "tags": [
+        "t_monster_rarity",
+        "t_juice"
+      ],
+      "note": "Abounding",
+      "th": "Abounding: Monster Rarity เพิ่ม",
+      "range": [
+        15,
+        20
+      ]
+    },
+    {
+      "id": "t_gold",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "#% increased Gold found in Map",
+      "aliases": [
+        "#% increased Gold found in Map (Gold Piles)"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_gold"
+      ],
+      "note": "Bountiful",
+      "th": "Bountiful: ทองเพิ่ม (ไม่ค่อยคุ้ม)",
+      "range": [
+        25,
+        35
+      ]
+    },
+    {
+      "id": "t_experience",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "#% increased Experience gain in Map",
+      "danger": 0,
+      "tags": [
+        "t_xp"
+      ],
+      "note": "Elevated",
+      "th": "Elevated: EXP เพิ่ม",
+      "range": [
+        12,
+        18
+      ]
+    },
+    {
+      "id": "t_rare_chests",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map contains # additional Rare Chests",
+      "danger": 0,
+      "tags": [
+        "t_chests"
+      ],
+      "note": "Treasurer's",
+      "th": "Treasurer's: หีบแรร์เพิ่ม",
+      "range": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "t_essence",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map contains # additional Essences",
+      "aliases": [
+        "Map contains an additional Essence"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_essence"
+      ],
+      "note": "Crystallised",
+      "th": "Crystallised: Essence เพิ่ม 1"
+    },
+    {
+      "id": "t_azmeri",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map contains # additional Azmeri Spirits",
+      "aliases": [
+        "Map contains an additional Azmeri Spirit"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "Azmeri's",
+      "th": "Azmeri's: วิญญาณ Azmeri เพิ่ม"
+    },
+    {
+      "id": "t_rogue_exiles",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map is inhabited by # additional Rogue Exiles",
+      "aliases": [
+        "Map is inhabited by an additional Rogue Exile"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "Exiled",
+      "th": "Exiled: Rogue Exile เพิ่ม"
+    },
+    {
+      "id": "t_summoning",
+      "item": "tablet",
+      "affix": "prefix",
+      "text": "Map contains # additional Summoning Circles",
+      "aliases": [
+        "Map contains an additional Summoning Circle"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "Summoner's",
+      "th": "Summoner's: Summoning Circle เพิ่ม"
+    },
+    {
+      "id": "t_waystones",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Waystones found in Map",
+      "danger": 0,
+      "tags": [
+        "t_waystones"
+      ],
+      "note": "of the Cartographer",
+      "th": "of the Cartographer: แมพดรอปเพิ่ม",
+      "range": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": "t_shrine_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain Shrines",
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "of Shrines",
+      "th": "of Shrines: โอกาสเจอ Shrine เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_shrine_extra",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map contains # additional Shrines",
+      "aliases": [
+        "Map contains an additional Shrine"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "of the Devoted",
+      "th": "of the Devoted: Shrine เพิ่ม"
+    },
+    {
+      "id": "t_strongbox_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain Strongboxes",
+      "danger": 0,
+      "tags": [
+        "t_strongbox"
+      ],
+      "note": "of Strongboxes",
+      "th": "of Strongboxes: โอกาสเจอ Strongbox เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_strongbox_extra",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map contains # additional Strongboxes",
+      "aliases": [
+        "Map contains an additional Strongbox"
+      ],
+      "danger": 0,
+      "tags": [
+        "t_strongbox"
+      ],
+      "note": "of the Antiquarian / Overseer of Compartments",
+      "th": "of the Antiquarian: Strongbox เพิ่ม"
+    },
+    {
+      "id": "t_essence_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain Essences",
+      "danger": 0,
+      "tags": [
+        "t_essence"
+      ],
+      "note": "of the Essence",
+      "th": "of the Essence: โอกาสเจอ Essence เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_azmeri_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain Azmeri Spirits",
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "of Spirits",
+      "th": "of Spirits: โอกาสเจอวิญญาณ Azmeri เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_exile_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain Rogue Exiles",
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "of the Exile",
+      "th": "of the Exile: โอกาสเจอ Rogue Exile เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_summoning_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% increased chance to contain a Summoning Circle",
+      "danger": 0,
+      "tags": [
+        "t_content"
+      ],
+      "note": "of the Summoning",
+      "th": "of the Summoning: โอกาสเจอ Summoning Circle เพิ่ม",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "t_undertaking",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has # additional random Modifiers",
+      "danger": 1,
+      "tags": [
+        "t_juice",
+        "t_undertaking"
+      ],
+      "note": "of Undertaking — best juice mod",
+      "th": "of Undertaking: แมพได้ม็อดสุ่มเพิ่ม (ม็อด juice ดีสุด แต่แมพยากขึ้น)"
+    },
+    {
+      "id": "t_unique_rare_mod",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Unique Monsters have # additional Rare Modifiers",
+      "danger": 1,
+      "tags": [
+        "t_boss"
+      ],
+      "note": "of Contest",
+      "th": "of Contest: มอนยูนีคมีม็อดแรร์เพิ่ม"
+    },
+    {
+      "id": "t_surpassing_rare_mod",
+      "item": "tablet",
+      "affix": "",
+      "text": "Rare Monsters in Map have a #% Surpassing chance to have an additional Modifier",
+      "danger": 1,
+      "tags": [
+        "t_monster_rarity"
+      ],
+      "note": "",
+      "th": "มอนแรร์มีโอกาสได้ม็อดเพิ่ม"
+    },
+    {
+      "id": "te_explosive_aoe",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Expedition Explosive Area of Effect in Map",
+      "danger": 0,
+      "tags": [
+        "expedition"
+      ],
+      "note": "of the Demolition",
+      "th": "of the Demolition: ระเบิด Expedition กว้างขึ้น",
+      "range": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "te_logbooks",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_logbook"
+      ],
+      "note": "of Knowledge",
+      "th": "of Knowledge: Logbook ดรอปเพิ่ม",
+      "range": [
+        15,
+        25
+      ]
+    },
+    {
+      "id": "te_runic_markers",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map contains #% increased number of Runic Monster Markers",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_logbook",
+        "expedition_juice"
+      ],
+      "note": "of Runes",
+      "th": "of Runes: จุดมอน Runic เพิ่ม",
+      "range": [
+        15,
+        25
+      ]
+    },
+    {
+      "id": "te_verisium",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Monsters from Verisium Remnants drop #% increased Verisium",
+      "danger": 0,
+      "tags": [
+        "expedition"
+      ],
+      "note": "of Verisium",
+      "th": "of Verisium: Verisium ดรอปเพิ่ม",
+      "range": [
+        15,
+        25
+      ]
+    },
+    {
+      "id": "te_ancient_evil",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "The first # unearthed Runic Monsters will be Rare Monsters in Map",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_logbook",
+        "expedition_juice"
+      ],
+      "note": "of Ancient Evil",
+      "th": "of Ancient Evil: มอน Runic ตัวแรกๆ เป็นแรร์",
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "te_sentries",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions contain # Additional Verisium Sentries in Map",
+      "danger": 0,
+      "tags": [
+        "expedition"
+      ],
+      "note": "of Sentinels",
+      "th": "of Sentinels: Verisium Sentry เพิ่ม",
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "te_monster_rarity",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Expedition Monster Rarity in Map",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_juice"
+      ],
+      "note": "of Power",
+      "th": "of Power: มอน Expedition เป็นเมจิก/แรร์มากขึ้น",
+      "range": [
+        15,
+        25
+      ]
+    },
+    {
+      "id": "te_ice_boss",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions contain # Additional Bosses encased in ice in Map",
+      "aliases": [
+        "Expeditions contain an Additional Boss encased in ice in Map"
+      ],
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_juice"
+      ],
+      "note": "of Preservation",
+      "th": "of Preservation: บอสในน้ำแข็งเพิ่ม"
+    },
+    {
+      "id": "te_strongboxes",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions contain # buried Strongboxes in Map",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "t_strongbox"
+      ],
+      "note": "of Treasure",
+      "th": "of Treasure: Strongbox ฝังดินเพิ่ม",
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "te_relics",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions contain # Vaal Relics in Map",
+      "danger": 0,
+      "tags": [
+        "expedition"
+      ],
+      "note": "of the Past",
+      "th": "of the Past: Vaal Relic เพิ่ม",
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "te_remnants",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions have #% Surpassing chance to contain an additional Verisium Remnant",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_logbook",
+        "expedition_juice"
+      ],
+      "note": "of Remnants",
+      "th": "of Remnants: Remnant เพิ่ม",
+      "range": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": "te_twins",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Expeditions have #% Surpassing chance to Duplicate Runic Monsters in Map",
+      "danger": 0,
+      "tags": [
+        "expedition",
+        "expedition_logbook",
+        "expedition_juice"
+      ],
+      "note": "of Twins",
+      "th": "of Twins: มอน Runic มีโอกาสเกิดซ้ำ 2 ตัว",
+      "range": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": "te_runic_mod",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Verisium Remnants have #% chance to add an additional Runic Modifier in Map",
+      "danger": 1,
+      "tags": [
+        "expedition",
+        "expedition_juice"
+      ],
+      "note": "of Ancient Fiends",
+      "th": "of Ancient Fiends: Remnant มีม็อด Runic เพิ่ม (ดรอปดีขึ้นแต่ยากขึ้น)",
+      "range": [
+        25,
+        35
+      ]
+    },
+    {
+      "id": "tb_hiveblood",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Hiveblood found in Map",
+      "danger": 0,
+      "tags": [
+        "breach",
+        "breach_main"
+      ],
+      "note": "of the Flow",
+      "th": "of the Flow: Hiveblood เพิ่ม (ดีสุดสำหรับ Breach)"
+    },
+    {
+      "id": "tb_wombgifts",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Wombgifts found in Map",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Form",
+      "th": "of the Form: Wombgift เพิ่ม"
+    },
+    {
+      "id": "tb_wombgift_level",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Wombgifts have #% chance to drop one Level higher in Map",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Flesh",
+      "th": "of the Flesh: Wombgift มีโอกาสเลเวลสูงขึ้น"
+    },
+    {
+      "id": "tb_vruun",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Unstable Breaches in Map have #% increased chance to contain Vruun, Marshal of Xesht",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Commander",
+      "th": "of the Commander: โอกาสเจอบอส Vruun เพิ่ม"
+    },
+    {
+      "id": "tb_rares",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Invasion",
+      "th": "of the Invasion: มอนแรร์เพิ่มเมื่อปิด Breach"
+    },
+    {
+      "id": "tb_effectiveness",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Effectiveness of Rare Breach Monsters in Map",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Hand",
+      "th": "of the Hand: มอนแรร์ Breach เก่งขึ้น ดรอปดีขึ้น"
+    },
+    {
+      "id": "tb_pack",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Breaches in Map have #% increased Pack Size",
+      "danger": 0,
+      "tags": [
+        "breach"
+      ],
+      "note": "of the Horde",
+      "th": "of the Horde: ฝูงมอน Breach ใหญ่ขึ้น"
+    },
+    {
+      "id": "td_splinters",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Stack size of Simulacrum Splinters found in Map",
+      "danger": 0,
+      "tags": [
+        "delirium",
+        "delirium_main"
+      ],
+      "note": "of the Simulacrum",
+      "th": "of the Simulacrum: Simulacrum Splinter เพิ่ม"
+    },
+    {
+      "id": "td_fog_time",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Fog in Map lasts # additional seconds before dissipating",
+      "danger": 0,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of Eternity",
+      "th": "of Eternity: หมอกอยู่นานขึ้น"
+    },
+    {
+      "id": "td_fog_slower",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Fog in Map dissipates #% slower",
+      "danger": 0,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of the Unending",
+      "th": "of the Unending: หมอกจางช้าลง"
+    },
+    {
+      "id": "td_deliriousness",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Fog in Map applies #% increased Deliriousness to Players",
+      "danger": 1,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of Madness",
+      "th": "of Madness: ความ Delirious เพิ่มเร็วขึ้น (ยากขึ้น ดรอปดีขึ้น)"
+    },
+    {
+      "id": "td_pack",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Monsters in Map have #% increased Pack Size",
+      "danger": 0,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of Persecution",
+      "th": "of Persecution: มอน Delirium เพิ่ม"
+    },
+    {
+      "id": "td_mirrors",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Fog in Map spawns #% increased Fracturing Mirrors",
+      "danger": 0,
+      "tags": [
+        "delirium",
+        "delirium_main"
+      ],
+      "note": "of Mirrors",
+      "th": "of Mirrors: กระจก Fracturing เพิ่ม"
+    },
+    {
+      "id": "td_pause",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Slaying Rare Monsters in Map pauses the Delirium Mirror Timer for # seconds",
+      "danger": 0,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of Freeze Time",
+      "th": "of Freeze Time: ฆ่าแรร์แล้วหยุดเวลาหมอก"
+    },
+    {
+      "id": "td_bosses",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Encounters in Map are #% more likely to spawn Unique Bosses",
+      "danger": 0,
+      "tags": [
+        "delirium",
+        "delirium_main"
+      ],
+      "note": "of Phobia",
+      "th": "of Phobia: โอกาสเจอบอสยูนีคเพิ่ม"
+    },
+    {
+      "id": "td_shards",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Delirium Fog in Map spawns #% increased Mirror Shards",
+      "danger": 0,
+      "tags": [
+        "delirium"
+      ],
+      "note": "of Shattering",
+      "th": "of Shattering: Mirror Shard เพิ่ม"
+    },
+    {
+      "id": "tr_tribute",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Monsters Sacrificed at Ritual Altars in Map grant #% increased Tribute",
+      "danger": 0,
+      "tags": [
+        "ritual",
+        "ritual_main"
+      ],
+      "note": "of Sacrifice",
+      "th": "of Sacrifice: ได้ Tribute เพิ่ม"
+    },
+    {
+      "id": "tr_reroll_cost",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Rerolling Favours at Ritual Altars in Map costs #% reduced Tribute",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of the Dogma",
+      "th": "of the Dogma: Reroll ถูกลง"
+    },
+    {
+      "id": "tr_defer_cost",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Deferring Favours at Ritual Altars in Map costs #% reduced Tribute",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of Devotion",
+      "th": "of Devotion: Defer ถูกลง"
+    },
+    {
+      "id": "tr_defer_sooner",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Favours Deferred at Ritual Altars in Map reappear #% sooner",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of the Appeal",
+      "th": "of the Appeal: ของที่ Defer กลับมาเร็วขึ้น"
+    },
+    {
+      "id": "tr_rerolls",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Ritual Altars in Map allow rerolling Favours # additional times",
+      "danger": 0,
+      "tags": [
+        "ritual",
+        "ritual_main"
+      ],
+      "note": "of Prayers",
+      "th": "of Prayers: Reroll ได้เพิ่ม (ดีสุด ใช้แค่อันเดียวพอ)"
+    },
+    {
+      "id": "tr_free_reroll",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Favours Rerolled at Ritual Altars in Map have #% chance to cost no Tribute",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of the Occult",
+      "th": "of the Occult: Reroll ฟรีบางครั้ง"
+    },
+    {
+      "id": "tr_magic",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Revived Monsters from Ritual Altars in Map have #% increased chance to be Magic",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of the Foundling",
+      "th": "of the Foundling: มอนที่ฟื้นเป็นเมจิกมากขึ้น"
+    },
+    {
+      "id": "tr_rare",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Revived Monsters from Ritual Altars in Map have #% increased chance to be Rare",
+      "danger": 0,
+      "tags": [
+        "ritual"
+      ],
+      "note": "of the Cult",
+      "th": "of the Cult: มอนที่ฟื้นเป็นแรร์มากขึ้น"
+    },
+    {
+      "id": "tr_omens",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Ritual Favours in Map have #% increased chance to be Omens",
+      "danger": 0,
+      "tags": [
+        "ritual",
+        "ritual_main"
+      ],
+      "note": "of Omens",
+      "th": "of Omens: ของในร้าน Ritual เป็น Omen บ่อยขึ้น"
+    },
+    {
+      "id": "ta_monsters",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Abysses in Map spawn #% increased Monsters",
+      "danger": 0,
+      "tags": [
+        "abyss"
+      ],
+      "note": "of the Horde",
+      "th": "of the Horde: มอน Abyss เพิ่ม"
+    },
+    {
+      "id": "ta_rares",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "# additional Rare Monsters are spawned from Abysses in Map",
+      "danger": 0,
+      "tags": [
+        "abyss",
+        "abyss_omen"
+      ],
+      "note": "of Champions",
+      "th": "of Champions: มอนแรร์จาก Abyss เพิ่ม"
+    },
+    {
+      "id": "ta_escalation",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%",
+      "danger": 0,
+      "tags": [
+        "abyss",
+        "abyss_omen"
+      ],
+      "note": "of Escalation",
+      "th": "of Escalation: ปิด Pit ยิ่งมาก มอนยิ่งเก่งและดรอปดี"
+    },
+    {
+      "id": "ta_depths",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Abysses in Map have #% increased chance to lead to an Abyssal Depths",
+      "danger": 0,
+      "tags": [
+        "abyss"
+      ],
+      "note": "of the Depths",
+      "th": "of the Depths: โอกาสไป Abyssal Depths เพิ่ม"
+    },
+    {
+      "id": "ta_hollows",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map contains # additional Abysses",
+      "aliases": [
+        "Map contains an additional Abyss"
+      ],
+      "danger": 0,
+      "tags": [
+        "abyss",
+        "abyss_chest"
+      ],
+      "note": "of Hollows",
+      "th": "of Hollows: Abyss เพิ่ม 1"
+    },
+    {
+      "id": "ta_treasures",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Abyss Pits in Map are twice as likely to have Rewards",
+      "danger": 0,
+      "tags": [
+        "abyss",
+        "abyss_chest"
+      ],
+      "note": "of Treasures",
+      "th": "of Treasures: Abyss Pit มีรางวัลบ่อยขึ้น 2 เท่า"
+    },
+    {
+      "id": "ta_schisms",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map has #% chance to contain four additional Abysses",
+      "danger": 0,
+      "tags": [
+        "abyss"
+      ],
+      "note": "of Schisms",
+      "th": "of Schisms: มีโอกาสได้ Abyss เพิ่ม 4"
+    },
+    {
+      "id": "ta_dark_power",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers",
+      "danger": 0,
+      "tags": [
+        "abyss"
+      ],
+      "note": "of Dark Power",
+      "th": "of Dark Power: มอน Abyss มีม็อด Abyss บ่อยขึ้น"
+    },
+    {
+      "id": "ta_desecrated",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased chance for Desecrated Currency from Abysses in Map",
+      "danger": 0,
+      "tags": [
+        "abyss"
+      ],
+      "note": "of Ossification",
+      "th": "of Ossification: Desecrated currency ดรอปเพิ่ม"
+    },
+    {
+      "id": "to_waystones",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Waystones dropped by Map Bosses",
+      "danger": 0,
+      "tags": [
+        "t_boss",
+        "t_waystones"
+      ],
+      "note": "Overseer: of Pathways",
+      "th": "of Pathways: บอสดรอปแมพเพิ่ม"
+    },
+    {
+      "id": "to_xp",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "Map Bosses grant #% increased Experience",
+      "danger": 0,
+      "tags": [
+        "t_boss"
+      ],
+      "note": "Overseer: of Conquering",
+      "th": "of Conquering: บอสให้ EXP เพิ่ม"
+    },
+    {
+      "id": "to_rarity",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Rarity of Items dropped by Map Bosses",
+      "danger": 0,
+      "tags": [
+        "t_boss"
+      ],
+      "note": "Overseer: of Treasure",
+      "th": "of Treasure: ของจากบอส Rarity เพิ่ม"
+    },
+    {
+      "id": "to_quantity",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Quantity of Items dropped by Map Bosses",
+      "danger": 0,
+      "tags": [
+        "t_boss"
+      ],
+      "note": "Overseer: of Hoards",
+      "th": "of Hoards: บอสดรอปของเพิ่ม"
+    },
+    {
+      "id": "tt_pack",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased Pack Size for Monsters around Vaal Beacons in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: ฝูงมอนรอบ Vaal Beacon ใหญ่ขึ้น"
+    },
+    {
+      "id": "tt_extra_pack",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "# extra packs of Monsters around Vaal Beacons in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: ฝูงมอนรอบ Beacon เพิ่ม"
+    },
+    {
+      "id": "tt_extra_pack_chance",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% chance for an extra packs of Monsters around Vaal Beacons in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: มีโอกาสได้ฝูงมอนเพิ่ม"
+    },
+    {
+      "id": "tt_summon",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased chance Vaal Beacons summon additional Monsters in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: Beacon เรียกมอนเพิ่ม"
+    },
+    {
+      "id": "tt_crystal",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% chance to gain an additional Crystal from Vaal Beacons in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: ได้ Crystal เพิ่ม"
+    },
+    {
+      "id": "tt_unique",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% chance to add a Vaal Beacon Unique Monster to the Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: โอกาสเจอมอนยูนีคของ Beacon"
+    },
+    {
+      "id": "tt_chests",
+      "item": "tablet",
+      "affix": "suffix",
+      "text": "#% increased chance Vaal Beacon Chests are Rare in Map",
+      "danger": 0,
+      "tags": [
+        "temple"
+      ],
+      "note": "Temple",
+      "th": "Temple: หีบ Beacon เป็นแรร์บ่อยขึ้น"
+    }
+  ],
+  "strategies": [
+    {
+      "id": "general",
+      "name": "General currency juice",
+      "nameTh": "ฟาร์มเงินทั่วไป",
+      "icon": "💰",
+      "summary": "Balanced juice for raw currency: Item Rarity and Monster Effectiveness first, then Monster Rarity and Pack Size. 6-mod T15 waystones, Irradiated tablets with of Undertaking.",
+      "summaryTh": "เน้นเงินดิบ: Item Rarity กับ Monster Effectiveness ก่อน ตามด้วย Monster Rarity และ Pack Size ทำแมพ T15 ให้ได้ 6 ม็อด ใช้ Irradiated Tablet ที่มี of Undertaking",
+      "propertyWeights": {
+        "Item Rarity": 1,
+        "Monster Effectiveness": 1,
+        "Monster Rarity": 0.7,
+        "Pack Size": 0.7,
+        "Waystone Drop Chance": 0.15
+      },
+      "tagWeights": {
+        "bonus_rarity": 1,
+        "bonus_effectiveness": 1,
+        "t_juice": 10,
+        "t_undertaking": 10
+      },
+      "avoidMods": [
+        "t_gold"
+      ],
+      "tabletBases": [
+        "Irradiated Tablet"
+      ],
+      "tablets": [
+        "Irradiated Tablet ×3 (needs Eons of Contamination)"
+      ],
+      "tabletMods": [
+        "t_undertaking",
+        "t_effectiveness",
+        "t_rare_monsters",
+        "t_rarity",
+        "t_monster_rarity"
+      ],
+      "atlas": [
+        "Waystone sustain (~13 pts): Eons of Domination, Eons of Escalation, Eons of Contamination, Mutating Monsters, Adaptive Biology, Fellow Outcasts, Environment of the Exceptional",
+        "The Journey Ahead → Effectiveness · Nemesis Rising → Additional Rare Monster",
+        "Biome masteries: Grass 20% Effectiveness, Desert 10% Effectiveness",
+        "Doryani: Evolutionary Pressure + Improved Calibration (+ Stitch the Flesh while gearing)",
+        "Patriarch's / Matriarch's Power"
+      ],
+      "tips": [
+        "Alch every T6+; T14+: exalt to 5 mods (keeps a revive), 6 once your build is safe (3rd tablet slot).",
+        "Vaal last: it can add mods up to 8 but makes the map harder."
+      ],
+      "tipsTh": [
+        "T6 ขึ้นไปใช้ Alchemy ทุกแมพ T14+ เติม Exalted ถึง 5 ม็อด (ยังชุบได้ 1) ถ้าบิลด์แน่นแล้วค่อยทำ 6 ม็อดเพื่อเปิดช่อง Tablet ที่ 3",
+        "Vaal ทำทีหลังสุด ได้ม็อดถึง 8 แต่แมพยากขึ้นมาก"
+      ]
+    },
+    {
+      "id": "expedition_grand",
+      "name": "Expedition — Grand chests",
+      "nameTh": "Expedition — Grand Expedition (หีบ)",
+      "icon": "⛏",
+      "summary": "Grand Expedition (Logbook → Uncharted Waters). Remnant rewards are fixed by the recipe you pick; waystone Item Rarity / Effectiveness only buff unearthed monsters (guides disagree on chests). T15 + Alchemy, 4–5 mods: revives = number of waystone mods. No tablets.",
+      "summaryTh": "Grand Expedition (ใช้ Logbook เปิดเขตใน Uncharted Waters) ของจาก Remnant ขึ้นกับสูตรรางวัลที่เลือก ส่วน Item Rarity / Effectiveness บนแมพช่วยแค่มอนที่ขุดขึ้นมา (ไกด์ยังเถียงกันว่าช่วยหีบไหม) ใช้ T15 + Alchemy เก็บ 4–5 ม็อด เพราะจำนวนชีวิตเท่ากับจำนวนม็อดบนแมพ ไม่ต้องใส่ Tablet",
+      "propertyWeights": {
+        "Item Rarity": 3,
+        "Monster Effectiveness": 0.3,
+        "Monster Rarity": 0.1,
+        "Pack Size": 0.1,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_rarity": 2
+      },
+      "avoidMods": [
+        "w_ailment_application",
+        "w_chilled_ground",
+        "w_elemental_weakness",
+        "w_temporal_chains",
+        "w_less_recovery"
+      ],
+      "corruptFullRares": false,
+      "tablets": [
+        "None — Grand Expeditions ignore tablets; run T6+ (remnant count grows up to T15)"
+      ],
+      "atlas": [
+        "The Quest Continues (up to 3 Grand Expedition mods, +1 area level)",
+        "Steady Development → Verisium Remnant",
+        "Expanding Territory → +10% chance for an extra Remnant",
+        "Strategic Advantage → explosives wait for 50% of monsters",
+        "Calculated Investment → 25% chance Remnants count as Power Rune",
+        "Gaining Traction (Remnant monster rarity per Remnant done)",
+        "Cultivate the Sea → the biome your masteries buff",
+        "Aberration (via Olroth) gives +6 Expedition atlas points per kill"
+      ],
+      "tips": [
+        "Remnants: skip 3–4 slots; 5–6 = Alloys/Fluxes/Sagas; 7–8 almost always take; 9–10 = jackpot.",
+        "Freeze/chill kills most Expedition runs: be careful with Overpowering, Sleet, Erosion, Slowing.",
+        "Never take a rune your build can't hit through: immunities, Stone vs physical, Momentum vs freeze, Bloodletting vs leech."
+      ],
+      "tipsTh": [
+        "Remnant: 3–4 ช่องข้ามไป · 5–6 ช่องได้ Alloy/Flux/Saga · 7–8 ช่องแทบต้องเอาเสมอ · 9–10 ช่องคือแจ็คพอต",
+        "ตายใน Expedition ส่วนใหญ่มาจาก freeze/chill ระวัง Overpowering, Sleet, Erosion และ Slowing",
+        "อย่ารับรูนที่บิลด์ตีไม่เข้า เช่น Immune ธาตุ, Stone กับบิลด์กายภาพ, Momentum กับบิลด์ freeze, Bloodletting กับบิลด์ leech"
+      ]
+    },
+    {
+      "id": "expedition_juice",
+      "name": "Expedition — logbooks & juiced chains",
+      "nameTh": "Expedition — Logbook / ปั้นแมพเต็มสูบ",
+      "icon": "📜",
+      "summary": "Expedition in normal maps with 2–4 Expedition Tablets (stacking adds Remnants, density and a 2nd Expedition). Juiced: 6–8 mod corrupted waystones with Monster Effectiveness + Monster Rarity (or Rarity + Effectiveness).",
+      "summaryTh": "ลง Expedition ในแมพปกติพร้อม Expedition Tablet 2–4 อัน (ซ้อนกันได้ ได้ Remnant เพิ่ม มอนแน่นขึ้น และ Expedition ที่สอง) ถ้าจะปั้นเต็มที่ใช้แมพ corrupted 6–8 ม็อด เน้น Monster Effectiveness + Monster Rarity (หรือ Rarity + Effectiveness)",
+      "propertyWeights": {
+        "Monster Effectiveness": 1.3,
+        "Monster Rarity": 1,
+        "Item Rarity": 0.8,
+        "Pack Size": 0.2,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_effectiveness": 1,
+        "bonus_monster_rarity": 1,
+        "expedition_juice": 8,
+        "expedition_logbook": 8,
+        "expedition": 4,
+        "t_undertaking": 10,
+        "t_effectiveness": 6,
+        "t_monster_rarity": 4
+      },
+      "avoidMods": [
+        "w_ailment_application",
+        "w_chilled_ground",
+        "w_elemental_weakness",
+        "w_temporal_chains",
+        "w_less_recovery",
+        "t_gold"
+      ],
+      "tabletBases": [
+        "Expedition Tablet",
+        "Irradiated Tablet"
+      ],
+      "tablets": [
+        "Expedition Tablet ×2–4 (1: Expedition · 2: +Remnant, +35% density · 3: +2nd Expedition · 4: +Remnant, +35%)",
+        "Unique: Forgotten By Time (Runic monsters duplicated)",
+        "Juice slot: Irradiated with of Undertaking"
+      ],
+      "tabletMods": [
+        "te_remnants",
+        "te_runic_mod",
+        "te_twins",
+        "te_ancient_evil",
+        "te_monster_rarity",
+        "te_logbooks",
+        "te_runic_markers",
+        "t_undertaking",
+        "t_effectiveness",
+        "t_monster_rarity"
+      ],
+      "atlas": [
+        "Sown Seeds + Logbook Chance smalls (logbooks)",
+        "Double or Nothing: Nothing while gearing → Double when the build is done",
+        "Calculated Investment → Quantity (1% per runic modifier)",
+        "Gaining Traction · Steady Development → Remnant · Expanding Territory",
+        "Face the Past (Tomb of the Fallen Knight: Styrn always drops a Logbook)",
+        "Core: Grass mastery Effectiveness · The Journey Ahead Effectiveness · Nemesis Rising Additional Rare"
+      ],
+      "tips": [
+        "1.0 nerf: runic-mod rarity is 1/3 on normal and 1/2 on magic monsters — rare runic monsters matter more (of Ancient Evil).",
+        "Pack size does almost nothing for rune loot."
+      ],
+      "tipsTh": [
+        "1.0 เนิร์ฟ: rarity จากม็อด Runic เหลือ 1/3 สำหรับมอนธรรมดา และ 1/2 สำหรับมอนเมจิก มอน Runic แรร์เลยสำคัญขึ้น (ใช้ of Ancient Evil)",
+        "Pack Size แทบไม่ช่วยเรื่องของจาก Rune"
+      ]
+    },
+    {
+      "id": "breach",
+      "name": "Breach",
+      "nameTh": "Breach",
+      "icon": "🟣",
+      "summary": "Hiveblood farm. The waystone's mods barely matter: roll 6 mods fast to open 3 tablet slots, then slot 3 Breach Tablets with of the Flow.",
+      "summaryTh": "ฟาร์ม Hiveblood ม็อดแมพไม่ค่อยสำคัญ ทำให้ได้ 6 ม็อดเร็วๆ เพื่อเปิดช่อง Tablet ครบ 3 ช่อง แล้วใส่ Breach Tablet ที่มี of the Flow 3 อัน",
+      "propertyWeights": {
+        "Item Rarity": 0.4,
+        "Monster Effectiveness": 0.4,
+        "Pack Size": 0.4,
+        "Monster Rarity": 0.3,
+        "Waystone Drop Chance": 0.1
+      },
+      "modCountWeight": 20,
+      "tagWeights": {
+        "breach_main": 12,
+        "breach": 6
+      },
+      "tabletBases": [
+        "Breach Tablet"
+      ],
+      "tablets": [
+        "Breach Tablet ×3 (don't use them in Stronghold maps)"
+      ],
+      "tabletMods": [
+        "tb_hiveblood",
+        "tb_wombgifts",
+        "tb_rares",
+        "tb_effectiveness",
+        "tb_wombgift_level"
+      ],
+      "atlas": [
+        "Breeding Program (Lavish)",
+        "Shape the Chains (rare effectiveness)",
+        "Tear Open the Rift",
+        "Moment of Risk (Wombgift level per explicit map mod)",
+        "Skip Reactive Hiveseeding"
+      ],
+      "tips": [
+        "Rarity/pack/effectiveness add currency, not Hiveblood."
+      ],
+      "tipsTh": [
+        "Rarity/Pack/Effectiveness ช่วยเรื่อง currency แต่ไม่เพิ่ม Hiveblood"
+      ]
+    },
+    {
+      "id": "delirium",
+      "name": "Delirium",
+      "nameTh": "Delirium",
+      "icon": "🌫",
+      "summary": "Monster Rarity and Pack Size are best (more monsters in the fog). Splinters need level 75+ maps. One Delirium Tablet plus Brimming/Abounding generic tablets.",
+      "summaryTh": "Monster Rarity และ Pack Size ดีสุด (มอนในหมอกเยอะขึ้น) Splinter ต้องแมพเลเวล 75 ขึ้นไป ใส่ Delirium Tablet 1 อัน ที่เหลือใช้ Tablet ทั่วไปที่มี Brimming/Abounding",
+      "propertyWeights": {
+        "Monster Rarity": 1.2,
+        "Pack Size": 1.2,
+        "Monster Effectiveness": 0.6,
+        "Item Rarity": 0.4,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_monster_rarity": 1,
+        "bonus_pack": 1,
+        "delirium_main": 10,
+        "delirium": 5,
+        "t_monster_rarity": 6
+      },
+      "tabletBases": [
+        "Delirium Tablet"
+      ],
+      "tablets": [
+        "Delirium Tablet ×1 (3 of them suppress other content)",
+        "Generic tablets with Brimming / Abounding"
+      ],
+      "tabletMods": [
+        "td_mirrors",
+        "td_splinters",
+        "td_bosses",
+        "t_rare_monsters",
+        "t_monster_rarity"
+      ],
+      "atlas": [
+        "Is this about me... or you?",
+        "You can't scare me anymore!",
+        "I see your true nature now!",
+        "Recurring Nightmares",
+        "The mirrors... the mirrors!",
+        "Come on! Face me!"
+      ],
+      "tips": [
+        "Juice only in fog banks at 200%."
+      ],
+      "tipsTh": [
+        "juice เต็มที่เฉพาะในหมอกที่ 200%"
+      ]
+    },
+    {
+      "id": "ritual",
+      "name": "Ritual (omens)",
+      "nameTh": "Ritual (ฟาร์ม Omen)",
+      "icon": "🕯",
+      "summary": "PACK SIZE first, then Monster Rarity: more monsters to sacrifice = more tribute. Corrupted T15+ with ≥20% pack and monster rarity; area level 79+ for the rarest omens. Revived monsters keep the map's mods.",
+      "summaryTh": "เน้น PACK SIZE ก่อน ตามด้วย Monster Rarity มอนเยอะได้ Tribute เยอะ ใช้แมพ T15+ ติด corrupted ที่มี pack และ monster rarity อย่างละ 20% ขึ้นไป แมพเลเวล 79+ ถึงจะได้ Omen หายาก มอนที่ฟื้นจะมีม็อดแมพติดมาด้วย",
+      "propertyWeights": {
+        "Pack Size": 1.6,
+        "Monster Rarity": 1.2,
+        "Monster Effectiveness": 0.5,
+        "Item Rarity": 0.2,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_pack": 1,
+        "bonus_monster_rarity": 1,
+        "ritual_main": 10,
+        "ritual": 5
+      },
+      "tabletBases": [
+        "Ritual Tablet"
+      ],
+      "tablets": [
+        "Budget: Freedom of Faith (unique) + Ritual Tablets with of Omens and of the Dogma / of Devotion",
+        "High end: one tablet with of Prayers (extra rerolls) + of Sacrifice"
+      ],
+      "tabletMods": [
+        "tr_omens",
+        "tr_rerolls",
+        "tr_tribute",
+        "tr_reroll_cost",
+        "tr_defer_cost"
+      ],
+      "atlas": [
+        "Reborn in Shadow",
+        "Tempting Offers",
+        "Traveller's Woe",
+        "Patient Devotion",
+        "Increased Tribute smalls",
+        "Master: Jado (Partial Translations) or Doryani"
+      ],
+      "tips": [
+        "Avoid mods your build can't handle — revived monsters keep them."
+      ],
+      "tipsTh": [
+        "อย่าใส่ม็อดที่บิลด์รับไม่ไหว เพราะมอนที่ฟื้นจะมีม็อดนั้นด้วย"
+      ]
+    },
+    {
+      "id": "abyss",
+      "name": "Abyss",
+      "nameTh": "Abyss",
+      "icon": "🕳",
+      "summary": "Item Rarity + Monster Effectiveness (they apply inside Abyssal Depths with Close to the Surface). In 1.0 omens scale with quantity, which comes from Effectiveness. Desecrated waystone mods (Preserved Vertebrae) add more Abyss content.",
+      "summaryTh": "เน้น Item Rarity + Monster Effectiveness (มีผลใน Abyssal Depths ด้วยถ้าลง Close to the Surface) ใน 1.0 Omen ดรอปตามจำนวนไอเทม ซึ่งมาจาก Effectiveness ม็อด Desecrated จาก Preserved Vertebrae เพิ่มเนื้อหา Abyss ได้",
+      "propertyWeights": {
+        "Item Rarity": 1,
+        "Monster Effectiveness": 1.3,
+        "Monster Rarity": 0.5,
+        "Pack Size": 0.4,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_rarity": 1,
+        "bonus_effectiveness": 1,
+        "abyss": 4,
+        "abyss_omen": 8,
+        "abyss_chest": 6,
+        "desecrated": 3
+      },
+      "tabletBases": [
+        "Abyss Tablet"
+      ],
+      "tablets": [
+        "Abyss Tablet (keep them cheap — 2 good mods)",
+        "Omens: Brimming + of Champions / of Escalation",
+        "Chests: of Treasures / of Hollows + Collector's",
+        "Depths: of the Depths"
+      ],
+      "tabletMods": [
+        "ta_rares",
+        "ta_escalation",
+        "ta_treasures",
+        "ta_hollows",
+        "ta_depths",
+        "t_rare_monsters",
+        "t_rarity"
+      ],
+      "atlas": [
+        "Balance of Power (Amanamu: omens / Ulaman: currency chests)",
+        "Vile Treasures (omens)",
+        "Lord of the Pit (10% effectiveness per closed pit)",
+        "Close to the Surface",
+        "Strange Aversions · Ghastly Relics · Dark Depths · From Below · Sprawling Rupture"
+      ],
+      "tips": [],
+      "tipsTh": []
+    },
+    {
+      "id": "strongbox",
+      "name": "Essence & Strongbox",
+      "nameTh": "Essence และ Strongbox",
+      "icon": "🧰",
+      "summary": "Waystones have no strongbox/essence mods — they only set the area level and general rarity. The content comes from tablets and the atlas.",
+      "summaryTh": "แมพไม่มีม็อด Strongbox/Essence โดยตรง แมพมีผลแค่เลเวลพื้นที่และ rarity เนื้อหาหลักมาจาก Tablet และ Atlas",
+      "propertyWeights": {
+        "Item Rarity": 1,
+        "Monster Effectiveness": 0.6,
+        "Monster Rarity": 0.4,
+        "Pack Size": 0.3,
+        "Waystone Drop Chance": 0.1
+      },
+      "tagWeights": {
+        "bonus_rarity": 1,
+        "t_strongbox": 10,
+        "t_essence": 10,
+        "t_chests": 6
+      },
+      "tabletBases": [
+        "Overseer Tablet",
+        "Irradiated Tablet"
+      ],
+      "tablets": [
+        "Any tablet with of the Antiquarian / of Strongboxes / of the Essence / Crystallised",
+        "Overseer Tablet: of Compartments, of Crystals"
+      ],
+      "tabletMods": [
+        "t_strongbox_extra",
+        "t_strongbox_chance",
+        "t_essence",
+        "t_essence_chance",
+        "t_rare_chests"
+      ],
+      "atlas": [
+        "Treasured Caches",
+        "Edict's Aftermath",
+        "Multi-Dimensional Lattice (Exalted Orbs add Essences)",
+        "Bardiyan Craftsmanship · Craftsman's Creed · Desert Adept",
+        "Jado: Trove Seekers"
+      ],
+      "tips": [],
+      "tipsTh": []
+    },
+    {
+      "id": "boss",
+      "name": "Boss rush / Citadels",
+      "nameTh": "ล่าบอส / Citadel",
+      "icon": "👑",
+      "summary": "Maximise WAYSTONE DROP CHANCE: fragments scale with the waystone's WDC, not with tablets. Keep high-WDC waystones for Citadels and Patriarch/Matriarch Halls.",
+      "summaryTh": "เน้น WAYSTONE DROP CHANCE เพราะ fragment ดรอปตาม WDC ของแมพ ไม่ใช่ของ Tablet เก็บแมพ WDC สูงไว้ลง Citadel และ Patriarch/Matriarch Hall",
+      "propertyWeights": {
+        "Waystone Drop Chance": 1,
+        "Item Rarity": 0.3,
+        "Monster Effectiveness": 0.2
+      },
+      "tagWeights": {
+        "t_boss": 8,
+        "t_waystones": 8
+      },
+      "tabletBases": [
+        "Overseer Tablet"
+      ],
+      "tablets": [
+        "Overseer Tablet (forces a Powerful boss): of Pathways, of Hoards, of Treasure",
+        "Travel maps: of the Cartographer"
+      ],
+      "tabletMods": [
+        "to_waystones",
+        "to_quantity",
+        "to_rarity",
+        "t_waystones"
+      ],
+      "atlas": [
+        "Hilda: Mighty Prey (Powerful bosses)",
+        "Doryani: Hidden Patterns, Head of the Snake (reveals Citadels)",
+        "Jado for Lineage Supports"
+      ],
+      "tips": [
+        "1.0 one-death maps: Jade Isles, Sacred Reservoir, Abandoned/Derelict Mansion, Sealed Vault, Hall of the Elders, Hall of the Matron."
+      ],
+      "tipsTh": [
+        "แมพตายครั้งเดียวหมดใน 1.0: Jade Isles, Sacred Reservoir, Abandoned/Derelict Mansion, Sealed Vault, Hall of the Elders, Hall of the Matron"
+      ]
+    }
+  ]
+}

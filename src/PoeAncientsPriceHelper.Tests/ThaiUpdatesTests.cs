@@ -30,7 +30,7 @@ public class ThaiUpdatesTests
     public void UsesForkIncludingPrereleases()
     {
         var source = Assert.IsType<GithubSource>(ThaiUpdates.Source());
-        Assert.Equal("https://github.com/zixsorus/PoeAncientsPriceHelper", source.RepoUri.ToString().TrimEnd('/'));
+        Assert.Equal("https://github.com/Thevi99/-poe2-toolkit", source.RepoUri.ToString().TrimEnd('/'));
         Assert.True(source.Prerelease);
     }
 

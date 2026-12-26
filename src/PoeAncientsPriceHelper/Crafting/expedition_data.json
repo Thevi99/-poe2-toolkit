@@ -1,0 +1,458 @@
+{
+  "gameVersion": "1.0.1",
+  "updated": "2026-12-26",
+  "sources": [
+    "https://poe2db.tw/us/Expedition",
+    "https://poe2db.tw/us/Expedition_Tablet",
+    "https://poe2db.tw/us/Expedition_Logbook",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-remnants-runes/",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/",
+    "https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/",
+    "https://maxroll.gg/poe2/resources/expedition"
+  ],
+  "goals": [
+    {
+      "id": "grand",
+      "strategy": "expedition_grand",
+      "icon": "⛵",
+      "name": "Grand Expedition (Logbooks)",
+      "nameTh": "Grand Expedition (ใช้ Logbook)",
+      "steps": [
+        "Get Logbooks: run Expedition in normal maps (Expedition Tablets, Sown Seeds + Logbook Chance nodes) or buy them (~0.07 div each).",
+        "On the Atlas, hold a Logbook and click the boat icon next to a completed map → Uncharted Waters opens a region. The helper reads the Island Rumours there and rates them.",
+        "Pick the best rumour (Fallen Stars > Cold as Ice > Endless Cliffs / Sulphite!). An active Saga forces its boss into the next region.",
+        "Waystone: T15 (T6 minimum), Alchemy, 4–5 mods you can run — revives = number of waystone mods. No tablets: Grand Expeditions ignore them.",
+        "In the map: 15 explosives. Chain through Remnants with 5+ rune slots; skip 3–4 slot ones.",
+        "At each Remnant pick the reward recipe first, then check the runes against your 'never take' list below."
+      ],
+      "stepsTh": [
+        "หา Logbook: ลง Expedition ในแมพปกติ (ใส่ Expedition Tablet + จุด Sown Seeds / Logbook Chance) หรือซื้อ (~0.07 div ต่อเล่ม)",
+        "ในหน้า Atlas ถือ Logbook แล้วคลิกไอคอนเรือข้างแมพที่ผ่านแล้ว จะเปิดเขตใหม่ใน Uncharted Waters โปรแกรมจะอ่าน Island Rumours ตรงนั้นแล้วให้เกรด",
+        "เลือก rumour ที่ดีสุด (Fallen Stars > Cold as Ice > Endless Cliffs / Sulphite!) ถ้ามี Saga ทำงานอยู่ บอสของ Saga จะโผล่ในเขตถัดไปแน่นอน",
+        "แมพ: T15 (ขั้นต่ำ T6) ใช้ Alchemy เก็บ 4–5 ม็อดที่ลงไหว จำนวนชีวิตเท่ากับจำนวนม็อดบนแมพ ไม่ต้องใส่ Tablet เพราะ Grand Expedition ไม่ใช้",
+        "ในแมพมีระเบิด 15 ลูก ลากต่อให้ผ่าน Remnant ที่มีช่องรูน 5 ช่องขึ้นไป ส่วนอันที่มี 3–4 ช่องข้ามไป",
+        "ที่ Remnant แต่ละอัน เลือกสูตรรางวัลก่อน แล้วเช็ครูนกับรายการ 'ไม่รับ' ด้านล่าง"
+      ]
+    },
+    {
+      "id": "maps",
+      "strategy": "expedition_juice",
+      "icon": "📜",
+      "name": "Expedition in maps (tablets)",
+      "nameTh": "Expedition ในแมพปกติ (ใส่ Tablet)",
+      "steps": [
+        "Slot 2–4 Expedition Tablets (they stack: 2 = +1 Remnant and +35% density, 3 = a second Expedition, 4 = +1 Remnant and another +35%).",
+        "Best tablet suffixes: of Remnants, of Ancient Fiends, of Twins, of Ancient Evil; for logbooks add of Knowledge and of Runes. The juice slot can be an Irradiated tablet of Undertaking.",
+        "Waystone: corrupted 6–8 mods with Monster Effectiveness + Monster Rarity (or Item Rarity + Effectiveness). Pack size barely helps rune loot.",
+        "Atlas: Sown Seeds and the Logbook Chance smalls if you sell or use logbooks; Double or Nothing → Double once your build can take it.",
+        "Sell logbooks or keep them for Grand Expeditions; sell Alloys/Fluxes you don't use (prices below)."
+      ],
+      "stepsTh": [
+        "ใส่ Expedition Tablet 2–4 อัน (ซ้อนกันได้: 2 อัน = Remnant +1 และมอนแน่นขึ้น 35% · 3 อัน = Expedition ที่สอง · 4 อัน = Remnant +1 และแน่นขึ้นอีก 35%)",
+        "ม็อดท้ายของ Tablet ที่ดีสุด: of Remnants, of Ancient Fiends, of Twins, of Ancient Evil ถ้าจะฟาร์ม Logbook ให้เพิ่ม of Knowledge กับ of Runes ส่วนช่อง juice ใช้ Irradiated ที่มี of Undertaking",
+        "แมพ: corrupted 6–8 ม็อด เน้น Monster Effectiveness + Monster Rarity (หรือ Item Rarity + Effectiveness) Pack Size แทบไม่ช่วยของจากรูน",
+        "Atlas: เอา Sown Seeds กับจุดเล็ก Logbook Chance ถ้าจะขายหรือใช้ Logbook ส่วน Double or Nothing เลือก Double เมื่อบิลด์รับไหว",
+        "Logbook ขายหรือเก็บไว้เปิด Grand Expedition ส่วน Alloy/Flux ที่ไม่ใช้ขายทิ้ง (ดูราคาด้านล่าง)"
+      ]
+    },
+    {
+      "id": "olroth",
+      "strategy": "expedition_grand",
+      "icon": "☀",
+      "name": "Olroth & the Aberration",
+      "nameTh": "บอส Olroth และ Aberration",
+      "steps": [
+        "Olroth (Knights of the Sun) needs area level 81: use a T15+ waystone (+1 with The Quest Continues).",
+        "Force him with Olroth's Saga, or roll the 'Origin of the fall...' rumour (Obscure Island).",
+        "He drops one Olroth unique per kill and the Shattered Triskelion → the Aberration: Starlit Ore, Lineage supports and +6 Expedition atlas points.",
+        "Keep Olroth's Saga for these runs; sell the other Sagas.",
+        "Face the Past adds the Tomb of the Fallen Knight (Styrn always drops a Logbook and can drop every Crest)."
+      ],
+      "stepsTh": [
+        "Olroth (Knights of the Sun) ต้องใช้พื้นที่เลเวล 81 ใช้แมพ T15 ขึ้นไป (+1 เลเวลถ้ามี The Quest Continues)",
+        "บังคับให้เจอด้วย Olroth's Saga หรือสุ่มเจอ rumour 'Origin of the fall...' (Obscure Island)",
+        "ฆ่าแต่ละครั้งได้ยูนีค Olroth 1 ชิ้น และ Shattered Triskelion ไว้เปิด Aberration ซึ่งให้ Starlit Ore, Lineage support และแต้ม Atlas สาย Expedition +6",
+        "เก็บ Olroth's Saga ไว้ใช้รอบนี้ ส่วน Saga อื่นขายได้",
+        "Face the Past จะเพิ่ม Tomb of the Fallen Knight (Styrn ดรอป Logbook ทุกครั้ง และดรอป Crest ได้ทุกแบบ)"
+      ]
+    }
+  ],
+  "remnantSlots": [
+    {
+      "slots": "3–4",
+      "verdict": "skip",
+      "text": "Skip — not worth the risk.",
+      "th": "ข้ามไป ไม่คุ้มเสี่ยง"
+    },
+    {
+      "slots": "5–6",
+      "verdict": "ok",
+      "text": "Alloys, Fluxes, Sagas. Take if the runes are safe.",
+      "th": "ได้ Alloy, Flux, Saga รับได้ถ้ารูนปลอดภัย"
+    },
+    {
+      "slots": "7–8",
+      "verdict": "good",
+      "text": "Divine stacks, high Alloys, Boons — almost always take.",
+      "th": "ได้ Divine เป็นกอง, Alloy ระดับสูง, Boon แทบต้องรับเสมอ"
+    },
+    {
+      "slots": "9–10",
+      "verdict": "great",
+      "text": "Jackpot: up to 10 Divine at once. Use Liquid Verisium only on bad recipes.",
+      "th": "แจ็คพอต ได้ Divine สูงสุด 10 เม็ด ใช้ Liquid Verisium กับสูตรที่ไม่ดีเท่านั้น"
+    }
+  ],
+  "remnantNotes": [
+    "One rune is pre-filled and decides which reward recipes are offered; a purple pre-socketed rune usually means a better pool.",
+    "Wave 1 carries the first two runes; every later wave adds the next rune.",
+    "One random rune has a gold border: every monster unearthed later in the chain inherits it (the same rune twice does not stack).",
+    "Boons are once per character: Olroth's +1 passive point, Uhtred's +10 Spirit, Vorana's +5% elemental resistances, Medved's 5% life and mana.",
+    "Liquid Verisium rerolls a Remnant (runes and slot count); with Feeling Lucky? Farrow sells it for ~600 Verisium."
+  ],
+  "remnantNotesTh": [
+    "จะมีรูนเสียบมาให้แล้ว 1 อัน ซึ่งกำหนดว่าสูตรรางวัลไหนจะออก ถ้ารูนที่เสียบมาเป็นสีม่วง มักได้ชุดรางวัลที่ดีกว่า",
+    "คลื่นแรกมีรูน 2 อันแรก คลื่นต่อ ๆ ไปเพิ่มทีละอัน",
+    "จะมีรูนหนึ่งอันที่ขอบสีทองแบบสุ่ม มอนที่ขุดขึ้นมาทีหลังในสายระเบิดจะได้รูนนี้ไปด้วย (รูนเดียวกันสองครั้งไม่ซ้อน)",
+    "Boon ได้ครั้งเดียวต่อตัวละคร: Olroth แต้ม passive +1, Uhtred Spirit +10, Vorana ต้านธาตุ +5%, Medved เลือดและมานา +5%",
+    "Liquid Verisium ใช้สุ่ม Remnant ใหม่ (ทั้งรูนและจำนวนช่อง) ถ้ามี Feeling Lucky? ซื้อจาก Farrow ได้ราว 600 Verisium"
+  ],
+  "runes": [
+    {
+      "id": "opulent",
+      "name": "Opulent",
+      "tier": "good",
+      "text": "Rare rune — best one to inherit.",
+      "th": "รูนหายาก ดีที่สุดถ้าได้ขอบทอง"
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "tier": "good",
+      "text": "Upgrades every other runic modifier on the Remnant.",
+      "th": "อัปเกรดม็อดรูนอื่นทั้งหมดใน Remnant"
+    },
+    {
+      "id": "death",
+      "name": "Death",
+      "tier": "good",
+      "text": "Slain monsters may merge into stronger ones (more loot).",
+      "th": "มอนที่ตายอาจรวมร่างเป็นตัวที่แรงขึ้น (ของเยอะขึ้น)"
+    },
+    {
+      "id": "bond",
+      "name": "Bond",
+      "tier": "good",
+      "text": "Rare monsters may pass a modifier on when they die.",
+      "th": "มอนแรร์ตายแล้วอาจส่งม็อดต่อให้ตัวอื่น"
+    },
+    {
+      "id": "oath",
+      "name": "Oath",
+      "tier": "good",
+      "text": "A monster summons allies, protected by Runic Ward.",
+      "th": "มอนเรียกพวกมาช่วย มี Runic Ward ป้องกัน"
+    },
+    {
+      "id": "soul",
+      "name": "Soul",
+      "tier": "good",
+      "text": "Union of Souls.",
+      "th": "Union of Souls"
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "tier": "good",
+      "text": "A slain monster may come back at higher rarity.",
+      "th": "มอนที่ตายอาจฟื้นกลับมาเป็นระดับที่สูงขึ้น"
+    },
+    {
+      "id": "wisdom",
+      "name": "Wisdom",
+      "tier": "neutral",
+      "text": "Increased experience.",
+      "th": "EXP เพิ่ม"
+    },
+    {
+      "id": "rebirth",
+      "name": "Rebirth",
+      "tier": "neutral",
+      "text": "Chance to be reborn on death.",
+      "th": "มีโอกาสฟื้นตอนตาย"
+    },
+    {
+      "id": "life",
+      "name": "Life",
+      "tier": "neutral",
+      "text": "Monsters share life.",
+      "th": "มอนแชร์เลือดกัน"
+    },
+    {
+      "id": "ward",
+      "name": "Ward",
+      "tier": "neutral",
+      "text": "Monsters protected by Runic Ward.",
+      "th": "มอนมี Runic Ward ป้องกัน"
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "tier": "danger",
+      "kills": "physical",
+      "text": "Armoured, higher stun threshold — bad for physical-hit builds.",
+      "th": "เกราะหนา stun ยาก แย่สำหรับบิลด์ตีกายภาพ"
+    },
+    {
+      "id": "arcane",
+      "name": "Arcane",
+      "tier": "danger",
+      "kills": "stun",
+      "text": "Extra ES; a stunning nova when it breaks — bad with low stun defence.",
+      "th": "ES เพิ่ม พอแตกจะปล่อยคลื่นที่ทำให้ stun แย่ถ้ากัน stun ได้น้อย"
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum",
+      "tier": "danger",
+      "kills": "freeze/slow",
+      "text": "Can't be slowed below base speed — bad for freeze/slow builds.",
+      "th": "ทำให้ช้ากว่าความเร็วปกติไม่ได้ แย่สำหรับบิลด์ freeze/slow"
+    },
+    {
+      "id": "rage",
+      "name": "Rage",
+      "tier": "danger",
+      "text": "Periodic enrage.",
+      "th": "คลั่งเป็นระยะ ตีแรงและเร็วขึ้น",
+      "suggest": true
+    },
+    {
+      "id": "protective",
+      "name": "Protective",
+      "tier": "danger",
+      "kills": "ranged",
+      "text": "Verisium proximity shields — bad for ranged builds.",
+      "th": "โล่ Verisium กันระยะไกล แย่สำหรับบิลด์ยิงไกล"
+    },
+    {
+      "id": "adaptive",
+      "name": "Adaptive",
+      "tier": "danger",
+      "kills": "single element",
+      "text": "Adapts to the damage it takes — bad for single-element builds.",
+      "th": "ปรับตัวต้านดาเมจที่โดน แย่สำหรับบิลด์ธาตุเดียว"
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "tier": "danger",
+      "kills": "curse/ailment",
+      "text": "Reflects curses; can reflect Shock/Chill.",
+      "th": "สะท้อนคำสาป และอาจสะท้อน Shock/Chill กลับมา",
+      "suggest": true
+    },
+    {
+      "id": "tempest",
+      "name": "Tempest",
+      "tier": "danger",
+      "kills": "shock/chill",
+      "text": "Can't be shocked or chilled.",
+      "th": "ติด Shock/Chill ไม่ได้"
+    },
+    {
+      "id": "prismatic",
+      "name": "Prismatic",
+      "tier": "danger",
+      "text": "Shock/Chill on all damage plus elemental resistances.",
+      "th": "ดาเมจทุกแบบติด Shock/Chill และต้านธาตุเพิ่ม",
+      "suggest": true
+    },
+    {
+      "id": "bloodletting",
+      "name": "Bloodletting",
+      "tier": "danger",
+      "kills": "leech",
+      "text": "Can't be leeched from; Corrupted Blood — bad for leech builds.",
+      "th": "ดูดเลือดไม่ได้ และติด Corrupted Blood แย่สำหรับบิลด์ leech"
+    },
+    {
+      "id": "cyclonic",
+      "name": "Cyclonic",
+      "tier": "danger",
+      "text": "Exposure, Armour Break and Wither — bad with low resistances.",
+      "th": "ติด Exposure, ทำลายเกราะ และ Wither แย่ถ้าต้านธาตุต่ำ",
+      "suggest": true
+    },
+    {
+      "id": "volcanic",
+      "name": "Volcanic",
+      "tier": "danger",
+      "kills": "melee",
+      "text": "Fire hazards / explosions — dangerous for melee.",
+      "th": "พื้นไฟและระเบิด อันตรายสำหรับสายประชิด"
+    },
+    {
+      "id": "electrocuting",
+      "name": "Electrocuting",
+      "tier": "danger",
+      "kills": "melee",
+      "text": "Electrocute locks you in place.",
+      "th": "Electrocute ทำให้ขยับไม่ได้",
+      "suggest": true
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic",
+      "tier": "danger",
+      "kills": "low chaos res",
+      "text": "Chaos damage — dangerous with low chaos resistance.",
+      "th": "ดาเมจ chaos อันตรายถ้าต้าน chaos ต่ำ"
+    },
+    {
+      "id": "celestial",
+      "name": "Celestial",
+      "tier": "danger",
+      "kills": "melee",
+      "text": "On-death explosions.",
+      "th": "ตายแล้วระเบิด"
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "tier": "danger",
+      "text": "Extra fire damage.",
+      "th": "ดาเมจไฟเพิ่ม"
+    },
+    {
+      "id": "cold",
+      "name": "Cold",
+      "tier": "danger",
+      "text": "Extra cold damage.",
+      "th": "ดาเมจน้ำแข็งเพิ่ม"
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "tier": "danger",
+      "text": "Extra lightning damage.",
+      "th": "ดาเมจสายฟ้าเพิ่ม"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "tier": "danger",
+      "text": "Ground hazards.",
+      "th": "พื้นอันตราย"
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "tier": "danger",
+      "text": "Ground hazards.",
+      "th": "พื้นอันตราย"
+    },
+    {
+      "id": "sky",
+      "name": "Sky",
+      "tier": "danger",
+      "text": "Ground hazards.",
+      "th": "พื้นอันตราย"
+    },
+    {
+      "id": "tidal",
+      "name": "Tidal",
+      "tier": "danger",
+      "text": "Ground hazards.",
+      "th": "พื้นอันตราย"
+    }
+  ],
+  "items": [
+    {
+      "match": "Perfect Flux",
+      "kind": "flux",
+      "text": "Upgrades item-granted skills to level 20. From Remnant Flux recipes (Fallen Stars guarantees one).",
+      "th": "อัปสกิลจากไอเทมเป็นเลเวล 20 ได้จากสูตร Flux ของ Remnant (rumour Fallen Stars การันตี 1 อัน)"
+    },
+    {
+      "match": "Thaumaturgic Flux",
+      "kind": "flux",
+      "text": "Levels a Kalguuran skill gem. From Remnant Flux recipes.",
+      "th": "อัปเลเวลเจมสกิล Kalguuran ได้จากสูตร Flux ของ Remnant"
+    },
+    {
+      "match": "Flux",
+      "kind": "flux",
+      "text": "Converts resistance mods to one element (Void = chaos). From Remnant Flux recipes.",
+      "th": "เปลี่ยนม็อดต้านธาตุเป็นธาตุเดียว (Void = chaos) ได้จากสูตร Flux ของ Remnant"
+    },
+    {
+      "match": "Starlit Ore",
+      "kind": "ore",
+      "text": "From the Aberration (Olroth → Shattered Triskelion).",
+      "th": "ได้จาก Aberration (ฆ่า Olroth แล้วใช้ Shattered Triskelion)"
+    },
+    {
+      "match": "Crest of the",
+      "kind": "crest",
+      "text": "Faction boss drop (Medved / Vorana / Uhtred / Olroth). Styrn's tomb can drop all four.",
+      "th": "ดรอปจากบอสฝ่าย (Medved / Vorana / Uhtred / Olroth) สุสาน Styrn ดรอปได้ทั้ง 4 แบบ"
+    },
+    {
+      "match": "Alloy",
+      "kind": "alloy",
+      "text": "Replaces a random mod with a guaranteed one. From Remnant Alloy recipes (5–8 slots).",
+      "th": "เปลี่ยนม็อดสุ่มหนึ่งตัวเป็นม็อดที่กำหนดได้แน่นอน ได้จากสูตร Alloy ของ Remnant (5–8 ช่อง)"
+    },
+    {
+      "match": "Liquid Verisium",
+      "kind": "verisium",
+      "text": "Rerolls a Remnant. Farrow sells it with Feeling Lucky?.",
+      "th": "สุ่ม Remnant ใหม่ ซื้อจาก Farrow ได้ถ้ามี Feeling Lucky?"
+    },
+    {
+      "match": "Verisium",
+      "kind": "verisium",
+      "text": "Expedition currency spent at Farrow (runes, Liquid Verisium).",
+      "th": "เงินของ Expedition ใช้ซื้อของจาก Farrow (รูน, Liquid Verisium)"
+    },
+    {
+      "match": "Expedition Logbook",
+      "kind": "logbook",
+      "text": "Opens an Uncharted Waters region (Grand Expedition). Drops from runic monsters in map Expeditions, never inside Grand Expeditions.",
+      "th": "ใช้เปิดเขตใน Uncharted Waters (Grand Expedition) ดรอปจากมอนรูนใน Expedition ของแมพปกติ ไม่ดรอปใน Grand Expedition"
+    }
+  ],
+  "rumourNotes": {
+    "fallen stars": "Buffed Remnants incl. a 10-rune one — the best rumour.|Remnant แรงขึ้น มีอันที่ 10 ช่อง เป็น rumour ที่ดีสุด",
+    "origin of the fall": "Olroth (Obscure Island).|บอส Olroth (Obscure Island)",
+    "end of the circle": "Medved (Sprawling Jungle).|บอส Medved (Sprawling Jungle)",
+    "the last to fall": "Vorana (Mournful Cliffside).|บอส Vorana (Mournful Cliffside)",
+    "stardrinker": "Uhtred (Secluded Temple).|บอส Uhtred (Secluded Temple)",
+    "unknown ruins": "Blast 3 leylines → a Precursor Tower reveals a free region.|ระเบิด leyline 3 จุด จะเปิด Precursor Tower ให้เขตใหม่ฟรี",
+    "endless cliffs": "Item rarity and Rogue Exiles.|Rarity ไอเทม และ Rogue Exile",
+    "sulphite": "Item rarity and a hidden boss.|Rarity ไอเทม และบอสลับ",
+    "bleak and awful": "Strongboxes and a Smuggler's Den.|Strongbox และ Smuggler's Den",
+    "somethin fishy": "Pearlescent Amulets.|Pearlescent Amulet",
+    "cold as ice": "Vaal relics and frozen bosses (old Expedition buffs).|Vaal relic และบอสในน้ำแข็ง (บัฟ Expedition แบบเก่า)",
+    "wild roaming free": "Experience and totems.|EXP และโทเท็ม",
+    "warm but risky": "Wisps and Beyond.|Wisp และ Beyond",
+    "it s dry at least": "Woodman's Lockers.|Woodman's Locker",
+    "nothin to drink": "Oil derricks.|บ่อน้ำมัน",
+    "all that glitters": "Gold.|ทอง",
+    "reflective waters": "Ring base.|ฐานแหวน",
+    "almost paradise": "Experience, no item drops.|EXP แต่ไม่มีของดรอป",
+    "a good fellow": "A random unique.|ยูนีคสุ่ม 1 ชิ้น",
+    "crazed chieftain": "Rakiata's Flow Lineage support; the map fails on death.|Lineage support Rakiata's Flow ตายแล้วแมพพังทันที",
+    "it s warm": "Wisps and Beyond.|Wisp และ Beyond",
+    "last to fall": "Vorana (Mournful Cliffside).|บอส Vorana (Mournful Cliffside)",
+    "nothing to drink": "Oil derricks.|บ่อน้ำมัน",
+    "something fishy": "Pearlescent Amulets.|Pearlescent Amulet",
+    "olroth": "Saga: forces Olroth into the next region (needs area level 81). Keep it for Aberration runs.|Saga: บังคับให้เจอ Olroth ในเขตถัดไป (ต้องพื้นที่เลเวล 81) เก็บไว้ใช้รอบ Aberration",
+    "uhtred": "Saga: forces Uhtred (area level 75). Usually sold; small chance of the Drained Mana Rune.|Saga: บังคับให้เจอ Uhtred (เลเวล 75) ปกติขายทิ้ง มีโอกาสน้อย ๆ ได้ Drained Mana Rune",
+    "medhed": "Saga: forces Medved (area level 68). Worth it when his drops sell.|Saga: บังคับให้เจอ Medved (เลเวล 68) คุ้มถ้าของที่ดรอปขายได้",
+    "medved": "Saga: forces Medved (area level 68). Worth it when his drops sell.|Saga: บังคับให้เจอ Medved (เลเวล 68) คุ้มถ้าของที่ดรอปขายได้",
+    "vorana": "Saga: forces Vorana (area level 68). Usually sold.|Saga: บังคับให้เจอ Vorana (เลเวล 68) ปกติขายทิ้ง",
+    "aldurs": "Saga: buffs Expeditions. Guides say Aldur's Saga belonged to the Runes of Aldur league and may not drop in 1.0.|Saga: บัฟ Expedition ไกด์บอกว่า Saga ของ Aldur มาจากลีก Runes of Aldur และอาจไม่ดรอปใน 1.0"
+  }
+}

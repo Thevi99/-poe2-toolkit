@@ -291,20 +291,24 @@ internal static class IconPriceOverlayManager
             Bitmap? Clone(Bitmap? b) { try { return b is null ? null : new Bitmap(b); } catch { return null; } }
             var div = Clone(icons?.Divine); var ex = Clone(icons?.Exalted); var chaos = Clone(icons?.Chaos);
 
+            // The STA thread must not take Lock: we hold it while waiting for `ready`, so a lock there
+            // stalled every first scan for the full 2 s timeout and the first card was dropped (_form was
+            // still null when Present read it). The thread hands the form back; we publish it here.
             using var ready = new ManualResetEventSlim(false);
+            IconPriceOverlayForm? created = null;
             var t = new Thread(() =>
             {
                 SetThreadDpiAwarenessContext(new IntPtr(-4));
                 var form = new IconPriceOverlayForm(screen, div, ex, chaos);
-                form.HandleCreated += (_, _) => ready.Set();
                 form.FormClosed += (_, _) => System.Windows.Forms.Application.ExitThread();
-                lock (Lock) { _form = form; _formScreen = screen; }
                 var _ = form.Handle;   // create now so Present can marshal immediately
+                created = form;
+                ready.Set();
                 System.Windows.Forms.Application.Run();
             }) { IsBackground = true, Name = "IconPriceOverlay-STA" };
             t.SetApartmentState(ApartmentState.STA);
             t.Start();
-            ready.Wait(TimeSpan.FromSeconds(2));
+            if (ready.Wait(TimeSpan.FromSeconds(2))) { _form = created; _formScreen = screen; }
         }
     }
 
