@@ -148,6 +148,10 @@ internal sealed class AppConfig
     // whether to pop a reminder on zone change, and an optional Client.txt path (blank = auto).
     public List<string> CampaignDone { get; set; } = [];
     public List<string> CampaignVisited { get; set; } = [];
+    // For rewards that offer a choice: entry id -> index of the option the player took.
+    public Dictionary<string, int> CampaignChoices { get; set; } = [];
+    // Campaign page filter: all | missing | todo
+    public string CampaignFilter { get; set; } = "all";
     public bool CampaignReminders { get; set; } = true;
     public string ClientLogPath { get; set; } = "";
 

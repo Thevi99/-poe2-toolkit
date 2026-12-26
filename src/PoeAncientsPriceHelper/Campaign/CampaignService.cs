@@ -34,11 +34,25 @@ internal sealed class CampaignService : IDisposable
         lock (_config)
         {
             if (done && !_config.CampaignDone.Contains(id)) _config.CampaignDone.Add(id);
-            else if (!done) _config.CampaignDone.Remove(id);
+            else if (!done) { _config.CampaignDone.Remove(id); _config.CampaignChoices.Remove(id); }
             ConfigStore.Save(_config);
         }
         Changed?.Invoke();
     }
+
+    // Records the option taken for a choice reward, which also ticks it.
+    public void SetChoice(string id, int index)
+    {
+        lock (_config)
+        {
+            _config.CampaignChoices[id] = index;
+            if (!_config.CampaignDone.Contains(id)) _config.CampaignDone.Add(id);
+            ConfigStore.Save(_config);
+        }
+        Changed?.Invoke();
+    }
+
+    public int? ChoiceOf(string id) => _config.CampaignChoices.TryGetValue(id, out var c) ? c : null;
 
     // New character: clear ticks and visited zones.
     public void Reset()
@@ -47,6 +61,7 @@ internal sealed class CampaignService : IDisposable
         {
             _config.CampaignDone.Clear();
             _config.CampaignVisited.Clear();
+            _config.CampaignChoices.Clear();
             ConfigStore.Save(_config);
         }
         Changed?.Invoke();

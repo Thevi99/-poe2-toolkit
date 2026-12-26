@@ -217,4 +217,43 @@ public class CampaignTests
         Assert.Equal("Journey's End", r!.AreaName);
         Assert.Contains(r.Here, e => e.Id == "a4_omniphobia");
     }
+
+    [Fact]
+    public void Missing_means_an_earlier_act_or_a_visited_zone()
+    {
+        var data = Sample();
+        var a1 = data.Entries.Single(e => e.Id == "a1");   // act 1
+        var a3 = data.Entries.Single(e => e.Id == "a3");   // act 4, G4_2_2
+        var a4 = data.Entries.Single(e => e.Id == "a4");   // act 4, optional
+
+        // In act 4: everything in act 1 is behind us.
+        Assert.True(data.IsMissing(a1, "G4_town", [], []));
+        Assert.False(data.IsMissing(a1, "G4_town", [], ["a1"]));
+        // Same act, zone not entered yet: still ahead.
+        Assert.False(data.IsMissing(a3, "G4_town", [], []));
+        Assert.True(data.IsMissing(a3, "G4_town", ["G4_2_2"], []));
+        // Optional alternatives are never missing.
+        Assert.False(data.IsMissing(a4, "G4_town", ["G4_2_2"], []));
+        // Back in act 1: act 4 is ahead.
+        Assert.False(data.IsMissing(a3, "G1_town", [], []));
+    }
+
+    [Fact]
+    public void Tattoo_counts_toward_resistances_only_when_resistance_was_picked()
+    {
+        var tawhoa = Shipped.Entries.Single(e => e.Id == "a4_tawhoa");
+        Assert.Equal(2, tawhoa.Choices.Count);
+        double Resist(int pick) => Shipped.Totals(["a4_tawhoa"], new Dictionary<string, int> { ["a4_tawhoa"] = pick })
+            .Single(t => t.Type == "resist").Done;
+        Assert.Equal(5, Resist(0));
+        Assert.Equal(0, Resist(1));
+    }
+
+    [Fact]
+    public void Shipped_choice_rewards_have_options()
+    {
+        foreach (var id in new[] { "a2_medallion", "a3_venom", "a4_greatwhite", "a4_justice" })
+            Assert.True(Shipped.Entries.Single(e => e.Id == id).Choices.Count >= 2, id);
+        Assert.Equal(3, Shipped.Entries.Single(e => e.Id == "a3_venom").Choices.Count);
+    }
 }
